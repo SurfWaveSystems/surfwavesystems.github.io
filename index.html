@@ -1,86 +1,2285 @@
-<div style="max-width: 900px; margin: 10px auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; color: #222;">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SurfWave Systems | Wireless Intelligence Without Limits</title>
+  <meta name="description" content="Wireless Intelligence Without Limits — From Rural Fields to Commercial Networks. SurfWave embeds a thin RF-domain intelligent computational layer in front of a simple feed for cellular-grade reach with ~75% fewer active RF chains." />
 
-    <!-- Hero Section -->
-    <div style="text-align: center; margin-bottom: 15px;">
-        <img src="logo.png" alt="SurfWave Logo" style="width: 800px; border-radius: 8px; margin-bottom: 5px;">
-        <h1 style="font-size: 3.2em; margin: 0;">SurfWave Systems</h1>
-        <p style="font-size: 1.45em; font-weight: 500; color: #444; margin: 8px 0 20px;">
-            Delivering better coverage with less infrastructure
-        </p>
-    </div>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- Technology Section -->
-    <h2 style="font-size: 1.9em; margin-top: 20px;">Technology</h2>
-    <p>
-        SurfWave introduces a new class of antennas powered by an intelligent computation layer that shapes the transmitted wave itself.
-        Instead of relying on large antenna arrays and complex radio systems, our thin programmable layer gently reshapes the outgoing signal
-        so it naturally focuses toward users more efficiently.
-    </p>
-    <p>
-        This principle mirrors how LCDs replaced bulky CRTs — using a thin, intelligent surface to control wave propagation more efficiently.
-        Our approach delivers strong, stable coverage with significantly lower power consumption and far less hardware.
-    </p>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            surf: {
+              flame: '#EA580C',
+              flameLight: '#F97316',
+              amber: '#F59E0B',
+              charcoal: '#18181B',
+              zincDark: '#27272A',
+              slate: '#52525B',
+              emerald: '#15803D',
+              stone: '#FAFAF9',
+            }
+          }
+        }
+      }
+    };
+  </script>
 
-    <!-- Antenna Design Figure -->
-    <div style="text-align: center; margin: 25px 0;">
-        <img src="antenna_design.png" alt="Antenna Design Diagram"
-             style="width: 400px; height: auto; image-rendering: crisp-edges;">
-        <p style="font-size: 0.95em; color: #555; margin-top: 8px;">
-            Our Antenna Design: Simple feed antenna + intelligent computation layer
-        </p>
-    </div>
+  <style>
+    /* Fluid wave animations & stadium/pill architecture */
+    @keyframes beamBreathe {
+      0%, 100% { opacity: 0.74; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.015); }
+    }
+    .beam-breathe {
+      animation: beamBreathe 3.6s ease-in-out infinite;
+    }
 
+    @keyframes waveFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    .wave-flow {
+      stroke-dasharray: 7 7;
+      animation: waveFlow 1.5s linear infinite;
+    }
 
-    <!-- Performance Section -->
-    <h2 style="font-size: 1.9em; margin-top: 20px;">Performance</h2>
-    <p>Based on system-level simulations and early prototyping, our architecture demonstrates:</p>
-    <ul style="font-size: 1.15em;">
-        <li><strong>4× higher throughput</strong></li>
-        <li><strong>10× better energy efficiency</strong></li>
-        <li><strong>4 orders of magnitude lower symbol error rate</strong></li>
-    </ul>
-    <p>
-        We have a first prototype validating our analysis methodology and a letter of interest from a leading North American telecom service provider.
-    </p>
+    .stadium-panel {
+      border-radius: 36px;
+    }
+    @media (min-width: 768px) {
+      .stadium-panel {
+        border-radius: 48px;
+      }
+    }
 
-    <!-- Downlink Performance Figure -->
-    <div style="text-align: center; margin: 25px 0;">
-        <img src="downlink_performance.png" alt="Downlink Performance Chart"
-             style="max-width: 250%; height: auto; image-rendering: crisp-edges;">
-        <p style="font-size: 0.95em; color: #555; margin-top: 8px;">
-            Downlink Performance: Throughput and Energy Efficiency Comparison
-        </p>
-    </div>
+    /* Guaranteed explicit height for the Global Footprint Map viewport */
+    .global-map-stage {
+      height: 340px;
+    }
+    @media (min-width: 768px) {
+      .global-map-stage {
+        height: 460px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-zinc-800 font-sans antialiased selection:bg-orange-100 selection:text-surf-charcoal overflow-x-hidden">
 
+  <!-- =========================================================
+       1. STICKY PILL NAVBAR
+  ========================================================== -->
+  <header class="sticky top-0 z-50 pt-3 px-4 sm:px-6 lg:px-8 pointer-events-none">
+    <div class="max-w-7xl mx-auto pointer-events-auto rounded-full bg-white/90 backdrop-blur-lg border border-orange-100/90 shadow-lg shadow-orange-950/5 px-5 sm:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[72px]">
 
-    <!-- Business Impact -->
-    <h2 style="font-size: 1.9em; margin-top: 20px;">Impact</h2>
-    <p>
-        Higher communication gain enables better indoor coverage, fewer access points, and larger cell sizes — reducing interference, installation complexity,
-        and maintenance overhead. This translates into lower CAPEX, lower OPEX, faster deployments, and stronger economics for partners.
-    </p>
-
-    <!-- Team -->
-    <h2 style="font-size: 1.9em; margin-top: 20px;">Team</h2>
-    <p>
-        SurfWave is led by <strong>Maryam Rezvani, PhD (University of Toronto)</strong>, with over a decade of experience designing and validating wireless
-        networking hardware and deep expertise in system-level analysis of intelligent RF architectures.
-    </p>
-    <p>
-        She is supported by advisors <strong>Prof. Raviraj Adve</strong> and <strong>Dr. Vasileios Ataloglou</strong>, who bring technical guidance and strong 
-        connections across the wireless ecosystem.
-    </p>
-
-    <hr style="margin: 25px 0;">
-
-    <!-- Contact Section -->
-    <h2 style="font-size: 1.9em;">Contact</h2>
-    <p><strong>Email:</strong> surfwavesystems@gmail.com</p>
-    <p>
-        <strong>LinkedIn:</strong>
-        <a href="https://www.linkedin.com/company/surfwave-systems/" target="_blank" style="font-size: 1.25em;">
-            SurfWave Systems
+        <!-- Brand Logo with Custom Inline SVG Wave-and-Node Fallback -->
+        <a href="#top" class="flex items-center gap-3 focus:outline-none">
+          <img
+            src="assets/logo.png"
+            alt="SurfWave Systems"
+            class="h-10 sm:h-11 w-auto object-contain"
+            onerror="this.style.display='none'; document.getElementById('nav-logo-svg').classList.remove('hidden');"
+          />
+          <div id="nav-logo-svg" class="hidden">
+            <svg class="h-10 sm:h-11 w-auto" viewBox="0 0 268 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SurfWave Systems">
+              <defs>
+                <linearGradient id="navFlameGrad" x1="4" y1="48" x2="54" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#EA580C"/>
+                  <stop offset="55%" stop-color="#F97316"/>
+                  <stop offset="100%" stop-color="#F59E0B"/>
+                </linearGradient>
+                <linearGradient id="navCharcoalGrad" x1="18" y1="10" x2="72" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#52525B"/>
+                  <stop offset="50%" stop-color="#18181B"/>
+                  <stop offset="100%" stop-color="#71717A"/>
+                </linearGradient>
+              </defs>
+              <!-- Outer Crest & Connected RF Nodes -->
+              <path d="M16 18C26 5 52 5 64 22C70 31 68 43 60 49C64 38 60 24 46 19C34 15 22 18 16 18Z" fill="url(#navCharcoalGrad)"/>
+              <circle cx="33" cy="24" r="3" fill="#F59E0B" stroke="#18181B" stroke-width="1"/>
+              <circle cx="43" cy="17" r="3" fill="#F59E0B" stroke="#18181B" stroke-width="1"/>
+              <circle cx="43" cy="27" r="3" fill="#F59E0B" stroke="#18181B" stroke-width="1"/>
+              <circle cx="53" cy="24" r="3" fill="#F59E0B" stroke="#18181B" stroke-width="1"/>
+              <path d="M33 24L43 17L53 24L43 27Z" stroke="#D97706" stroke-width="1.2"/>
+              <!-- Flame Orange Wave -->
+              <path d="M4 44C14 30 24 27 34 36C41 42 50 42 58 34C50 49 36 53 23 47C15 43 9 44 4 44Z" fill="url(#navFlameGrad)"/>
+              <!-- Metallic Charcoal Wave -->
+              <path d="M24 46C34 36 46 33 58 41C51 54 35 57 22 50L24 46Z" fill="url(#navCharcoalGrad)"/>
+              <!-- Wordmark -->
+              <text x="80" y="38" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="25" fill="#71717A" letter-spacing="-0.5">Surf</text>
+              <text x="133" y="38" font-family="Plus Jakarta Sans, Inter, sans-serif" font-weight="800" font-size="25" fill="#EA580C" letter-spacing="-0.5">Wave</text>
+              <line x1="80" y1="49" x2="108" y2="49" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round"/>
+              <text x="155" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="10.5" fill="#EA580C" letter-spacing="4.2">SYSTEMS</text>
+              <line x1="202" y1="49" x2="232" y2="49" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
         </a>
-    </p>
 
-</div>
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-surf-slate">
+          <a href="#why-now" class="hover:text-surf-flame transition">Why Now</a>
+          <a href="#how-it-works" class="hover:text-surf-flame transition">How It Works</a>
+          <a href="#applications" class="hover:text-surf-flame transition">Applications</a>
+          <a href="#validation" class="hover:text-surf-flame transition">Validation &amp; Research</a>
+          <a href="#contact" class="hover:text-surf-flame transition">Contact</a>
+        </nav>
+
+        <!-- Primary Pill CTA & Mobile Drawer Button -->
+        <div class="flex items-center gap-2.5">
+          <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-surf-flame to-surf-amber hover:from-orange-700 hover:to-amber-600 shadow-md shadow-orange-500/20 transition">
+            Get in Touch
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle Navigation"
+            class="lg:hidden p-2.5 rounded-full text-surf-charcoal hover:bg-orange-50 focus:outline-none"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Pill Navigation Drawer -->
+    <div id="mobile-menu-panel" class="hidden lg:hidden pointer-events-auto max-w-7xl mx-auto mt-2 rounded-[36px] bg-white/95 backdrop-blur-lg border border-orange-100 shadow-xl px-6 py-5 space-y-2">
+      <a href="#why-now" class="block px-4 py-2.5 rounded-full text-base font-medium text-zinc-700 hover:bg-orange-50 hover:text-surf-flame">Why Now</a>
+      <a href="#how-it-works" class="block px-4 py-2.5 rounded-full text-base font-medium text-zinc-700 hover:bg-orange-50 hover:text-surf-flame">How It Works</a>
+      <a href="#applications" class="block px-4 py-2.5 rounded-full text-base font-medium text-zinc-700 hover:bg-orange-50 hover:text-surf-flame">Applications</a>
+      <a href="#validation" class="block px-4 py-2.5 rounded-full text-base font-medium text-zinc-700 hover:bg-orange-50 hover:text-surf-flame">Validation &amp; Research</a>
+      <a href="#contact" class="block px-4 py-2.5 rounded-full text-base font-medium text-zinc-700 hover:bg-orange-50 hover:text-surf-flame">Contact</a>
+      <div class="pt-2">
+        <a href="#contact" class="block w-full text-center px-6 py-3 rounded-full text-base font-semibold text-white bg-gradient-to-r from-surf-flame to-surf-amber shadow-md">
+          Get in Touch
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO SECTION
+  ========================================================== -->
+  <section id="top" class="relative overflow-hidden bg-white pt-10 pb-24 lg:pt-16 lg:pb-32">
+    <!-- Subtle Warm-Amber & Agricultural-Emerald Radial Glows -->
+    <div class="pointer-events-none absolute -top-28 -left-24 w-[480px] h-[480px] rounded-full bg-amber-200/30 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-10 right-0 w-[520px] h-[520px] rounded-full bg-emerald-100/40 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-12 left-1/3 w-[420px] h-[320px] rounded-full bg-orange-100/35 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column: Headline, Value Proposition & Pill CTAs -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-orange-50 border border-orange-200/80 text-surf-flame text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-surf-flame animate-ping"></span>
+            RF-Domain Wave Intelligence &bull; Sub-6 GHz &amp; Beyond
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[50px] text-surf-charcoal tracking-tight leading-[1.1]">
+            Wireless Intelligence Without Limits — <span class="bg-gradient-to-r from-surf-flame to-surf-amber bg-clip-text text-transparent">From Rural Fields to Commercial Networks.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-surf-slate leading-relaxed max-w-xl">
+            SurfWave embeds a thin, passive RF-domain intelligent computational layer directly in front of a simple feed—shaping radio waves at the speed of light to deliver dynamic beam tracking and obstructed-path coverage around steel barns and tree lines with ~75% fewer active RF chains, 8–10&times; energy efficiency, 1.5–2&times; spectral efficiency, and &lt;100 ms target latency.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#how-it-works" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-white bg-surf-charcoal hover:bg-surf-zincDark shadow-lg shadow-zinc-900/10 transition">
+              Explore How It Works
+            </a>
+            <a href="#contact" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm sm:text-base font-semibold text-surf-charcoal bg-surf-stone hover:bg-orange-50 border border-zinc-200/90 shadow-sm transition">
+              Request a Pilot / Demo
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Toggle ("RF Wave Shaping Diagram" vs "Hardware Concept") -->
+        <div class="lg:col-span-6">
+          <div class="stadium-panel bg-surf-stone/90 backdrop-blur-sm p-5 sm:p-7 shadow-2xl shadow-orange-950/5 border border-orange-100/80">
+
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span id="hero-tab-label" class="text-xs sm:text-sm font-bold text-surf-charcoal flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-surf-emerald"></span>
+                RF Wave Shaping Diagram
+              </span>
+              <div class="inline-flex rounded-full bg-white p-1 border border-zinc-200/80 shadow-sm">
+                <button
+                  type="button"
+                  id="hero-pill-arch"
+                  onclick="setHeroTab('arch')"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surf-flame text-white shadow-sm transition"
+                >
+                  RF Wave Shaping Diagram
+                </button>
+                <button
+                  type="button"
+                  id="hero-pill-ap"
+                  onclick="setHeroTab('ap')"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold text-surf-slate hover:text-surf-charcoal transition"
+                >
+                  Hardware Concept
+                </button>
+              </div>
+            </div>
+
+            <!-- View 1: RF Wave Shaping SVG Diagram (Simple Feed + Computational Layer Steering Around Barn/Tree Obstacles) -->
+            <div id="hero-panel-arch" class="rounded-[32px] overflow-hidden bg-white p-4 shadow-inner">
+              <svg viewBox="0 0 620 350" class="w-full h-auto block" role="img" aria-label="Simple feed antenna illuminating a thin intelligent computational layer that steers focused radio beams around tree lines into steel barns and mobile field machinery">
+                <defs>
+                  <linearGradient id="emeraldLayerGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#15803D"/>
+                    <stop offset="55%" stop-color="#16A34A"/>
+                    <stop offset="100%" stop-color="#F59E0B"/>
+                  </linearGradient>
+                  <linearGradient id="beamWarm" x1="0" y1="0.5" x2="1" y2="0.2">
+                    <stop offset="0%" stop-color="#EA580C" stop-opacity="0.42"/>
+                    <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.03"/>
+                  </linearGradient>
+                  <linearGradient id="beamGreen" x1="0" y1="0.5" x2="1" y2="0.8">
+                    <stop offset="0%" stop-color="#15803D" stop-opacity="0.38"/>
+                    <stop offset="100%" stop-color="#15803D" stop-opacity="0.03"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Soft Daylight Field Horizon -->
+                <path d="M0 272 Q180 242 360 268 T620 255 L620 350 L0 350 Z" fill="#F0FDF4"/>
+
+                <!-- Left Subsystem: Simple Feed + Intelligent Computational Layer -->
+                <g transform="translate(24, 58)">
+                  <ellipse cx="105" cy="112" rx="92" ry="96" fill="#FAFAF9" stroke="#E4E4E7" stroke-width="1.4" stroke-dasharray="5 5"/>
+
+                  <!-- Simple Feed -->
+                  <rect x="24" y="84" width="22" height="52" rx="10" fill="#18181B"/>
+                  <circle cx="35" cy="98" r="4" fill="#F59E0B"/>
+                  <circle cx="35" cy="122" r="4" fill="#F59E0B"/>
+                  <text x="35" y="154" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#18181B">Simple Feed</text>
+
+                  <!-- Incident Wavefronts -->
+                  <path d="M54 90 Q68 110 54 130" fill="none" stroke="#F97316" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M66 80 Q84 110 66 140" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+
+                  <!-- Thin Intelligent Computational Layer -->
+                  <rect x="94" y="34" width="22" height="146" rx="11" fill="url(#emeraldLayerGrad)" stroke="#18181B" stroke-width="1.5"/>
+                  <g fill="#FEF08A">
+                    <rect x="100" y="48" width="10" height="6" rx="3"/>
+                    <rect x="100" y="64" width="10" height="6" rx="3"/>
+                    <rect x="100" y="80" width="10" height="6" rx="3"/>
+                    <rect x="100" y="96" width="10" height="6" rx="3"/>
+                    <rect x="100" y="112" width="10" height="6" rx="3"/>
+                    <rect x="100" y="128" width="10" height="6" rx="3"/>
+                    <rect x="100" y="144" width="10" height="6" rx="3"/>
+                    <rect x="100" y="160" width="10" height="6" rx="3"/>
+                  </g>
+
+                  <!-- Low-Power Control Module -->
+                  <rect x="52" y="184" width="106" height="22" rx="11" fill="#15803D"/>
+                  <circle cx="80" cy="195" r="3.5" fill="#FDE047"/>
+                  <circle cx="105" cy="195" r="3.5" fill="#FDE047"/>
+                  <circle cx="130" cy="195" r="3.5" fill="#FDE047"/>
+
+                  <text x="105" y="224" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#15803D">Intelligent Computational Layer</text>
+                </g>
+
+                <!-- Steered High-Gain RF Beams -->
+                <g class="beam-breathe">
+                  <path d="M142 145 C245 108, 340 76, 448 64 C458 88, 458 112, 448 134 C340 136, 245 148, 142 158 Z" fill="url(#beamWarm)"/>
+                  <path d="M142 152 Q295 104 446 98" fill="none" stroke="#EA580C" stroke-width="2.4" class="wave-flow"/>
+
+                  <path d="M142 182 C245 204, 348 232, 452 242 C460 264, 454 288, 440 304 C338 278, 242 228, 142 192 Z" fill="url(#beamGreen)"/>
+                  <path d="M142 187 Q295 240 446 270" fill="none" stroke="#15803D" stroke-width="2.4" class="wave-flow"/>
+                </g>
+
+                <!-- Mid-Path Obstacle: Tree Line / Shelterbelt -->
+                <g transform="translate(274, 126)">
+                  <circle cx="22" cy="22" r="19" fill="#16A34A" opacity="0.88"/>
+                  <circle cx="42" cy="28" r="15" fill="#15803D" opacity="0.92"/>
+                  <rect x="20" y="39" width="5" height="16" rx="2.5" fill="#78350F"/>
+                  <text x="32" y="68" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" fill="#166534">Tree Line / Obstacles</text>
+                </g>
+
+                <!-- Target 1 Pill: Steel Barns & Silos -->
+                <g transform="translate(432, 48)">
+                  <rect x="0" y="0" width="166" height="76" rx="34" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.5"/>
+                  <circle cx="30" cy="38" r="15" fill="#FFF7ED"/>
+                  <path d="M22 39L30 31L38 39M24 38V45H36V38" stroke="#EA580C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="52" y="32" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#18181B">Steel Barns &amp; Silos</text>
+                  <text x="52" y="46" font-family="Inter, sans-serif" font-size="8.8" fill="#52525B">Barn Bridges &amp; Robotics</text>
+                  <text x="52" y="60" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#EA580C">&lt; 100 ms Latency</text>
+                </g>
+
+                <!-- Target 2 Pill: Mobile Fleet & Commercial Cells -->
+                <g transform="translate(432, 232)">
+                  <rect x="0" y="0" width="166" height="76" rx="34" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="1.5"/>
+                  <circle cx="30" cy="38" r="15" fill="#ECFDF5"/>
+                  <circle cx="30" cy="38" r="4" fill="#15803D"/>
+                  <path d="M23 32A10 10 0 0 1 37 32M23 44A10 10 0 0 0 37 44" stroke="#15803D" stroke-width="1.6" stroke-linecap="round"/>
+                  <text x="52" y="32" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#18181B">Fields &amp; Networks</text>
+                  <text x="52" y="46" font-family="Inter, sans-serif" font-size="8.8" fill="#52525B">Tractors, Drones &amp; RUs</text>
+                  <text x="52" y="60" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#15803D">Dynamic Beam Tracking</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- View 2: Hardware Concept (assets/hardware-render.png with Sleek SVG AP Fallback) -->
+            <div id="hero-panel-ap" class="hidden rounded-[32px] overflow-hidden bg-gradient-to-br from-surf-charcoal via-zinc-800 to-zinc-900 p-6 text-white">
+              <img
+                src="assets/hardware-render.png"
+                alt="SurfWave Intelligent Wireless Distribution Hub Concept"
+                class="w-full h-auto rounded-2xl object-contain max-h-[300px] mx-auto"
+                onerror="this.style.display='none'; document.getElementById('hero-ap-svg').classList.remove('hidden');"
+              />
+              <div id="hero-ap-svg" class="hidden py-3">
+                <svg viewBox="0 0 540 250" class="w-full h-auto mx-auto" role="img" aria-label="Sleek low-profile SurfWave commercial access point with gold-patterned computational aperture">
+                  <defs>
+                    <linearGradient id="apGoldTop" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FDE68A"/>
+                      <stop offset="50%" stop-color="#F59E0B"/>
+                      <stop offset="100%" stop-color="#EA580C"/>
+                    </linearGradient>
+                    <linearGradient id="apShell" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3F3F46"/>
+                      <stop offset="100%" stop-color="#18181B"/>
+                    </linearGradient>
+                  </defs>
+                  <ellipse cx="270" cy="212" rx="190" ry="22" fill="#F97316" opacity="0.22"/>
+                  <path d="M110 122 L250 70 Q270 63 290 70 L430 122 Q445 129 445 145 L445 168 Q445 182 430 188 L290 228 Q270 234 250 228 L110 188 Q95 182 95 168 L95 145 Q95 129 110 122 Z" fill="url(#apShell)" stroke="#52525B" stroke-width="1.5"/>
+                  <path d="M122 123 L255 76 Q270 71 285 76 L418 123 Q426 127 418 132 L285 174 Q270 179 255 174 L122 132 Q114 127 122 123 Z" fill="url(#apGoldTop)"/>
+                  <g stroke="#78350F" stroke-width="1" opacity="0.45">
+                    <line x1="150" y1="123" x2="270" y2="83"/>
+                    <line x1="175" y1="131" x2="295" y2="91"/>
+                    <line x1="200" y1="139" x2="320" y2="99"/>
+                    <line x1="225" y1="147" x2="345" y2="107"/>
+                    <line x1="250" y1="155" x2="370" y2="115"/>
+                    <line x1="275" y1="163" x2="395" y2="123"/>
+                  </g>
+                  <circle cx="156" cy="176" r="4" fill="#4ADE80"/>
+                  <circle cx="174" cy="182" r="4" fill="#4ADE80"/>
+                  <circle cx="192" cy="188" r="4" fill="#FBBF24"/>
+                  <rect x="210" y="191" width="12" height="8" rx="3" fill="#38BDF8"/>
+                  <rect x="228" y="196" width="12" height="8" rx="3" fill="#38BDF8"/>
+                </svg>
+              </div>
+              <p class="text-center text-xs text-zinc-300 mt-3">
+                Integrated Computational Aperture &bull; Compact Low-Power Enclosure &bull; PoE / UPS Ready
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Floating Pill Metric Strip -->
+      <div class="mt-14 lg:mt-20">
+        <div class="rounded-full bg-surf-stone border border-orange-100/90 shadow-lg shadow-orange-950/5 px-6 sm:px-10 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4 items-center">
+          <div class="text-center lg:border-r lg:border-zinc-200/80 lg:pr-4">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-surf-flame">~75%</div>
+            <div class="mt-1 text-xs sm:text-sm font-semibold text-surf-charcoal">Fewer Active RF Chains</div>
+            <div class="text-[11px] text-surf-slate">vs. Equivalent Phased Arrays</div>
+          </div>
+          <div class="text-center lg:border-r lg:border-zinc-200/80 lg:px-4">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-surf-amber">8–10&times;</div>
+            <div class="mt-1 text-xs sm:text-sm font-semibold text-surf-charcoal">Higher Energy Efficiency</div>
+            <div class="text-[11px] text-surf-slate">Lower Power &amp; Cooling Load</div>
+          </div>
+          <div class="text-center lg:border-r lg:border-zinc-200/80 lg:px-4">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-surf-emerald">1.5–2&times;</div>
+            <div class="mt-1 text-xs sm:text-sm font-semibold text-surf-charcoal">Spectral Efficiency</div>
+            <div class="text-[11px] text-surf-slate">Higher Capacity per Channel</div>
+          </div>
+          <div class="text-center lg:pl-4">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-surf-charcoal">&lt; 100 ms</div>
+            <div class="mt-1 text-xs sm:text-sm font-semibold text-surf-charcoal">Target Latency</div>
+            <div class="text-[11px] text-surf-slate">Deterministic Robotics &amp; Control</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Curved SVG Wave Divider into Warm Stone (#FAFAF9) -->
+    <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
+      <svg viewBox="0 0 1440 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-16">
+        <path d="M0 32C320 76 680 -12 1040 38C1240 66 1360 46 1440 30V72H0V32Z" fill="#FAFAF9"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. WHY NOW SECTION (WARM STONE #FAFAF9 + INTERACTIVE GLOBAL MAP)
+  ========================================================== -->
+  <section id="why-now" class="relative bg-surf-stone pt-14 pb-24 lg:pt-20 lg:pb-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-orange-100/80 text-surf-flame text-xs font-bold uppercase tracking-wider">
+          Why Now &bull; The Infrastructure Bottleneck
+        </span>
+        <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-surf-charcoal tracking-tight leading-tight">
+          Scaling Wireless Coverage Shouldn’t Require Scaling Power &amp; Hardware
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-surf-slate leading-relaxed">
+          Conventional network rollouts add more active transceiver chains and higher power draw to extend coverage—driving up network costs while leaving rural communities, farms, and sprawling industrial properties underserved.
+        </p>
+      </div>
+
+      <!-- Two-Column Visual Proof: GSMA Cost Evolution + Interactive 2026 Ookla® -> SurfWave Vision World Map -->
+      <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+
+        <!-- Left (5 cols): GSMA 5G-Era Mobile Network Cost Evolution -->
+        <div class="lg:col-span-5 stadium-panel bg-white p-6 sm:p-8 shadow-xl shadow-stone-200/50 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-3.5 py-1 rounded-full bg-orange-50 text-surf-flame text-xs font-bold">
+                Industry Cost Reality
+              </span>
+              <span class="text-xs font-semibold text-surf-slate">Source: GSMA</span>
+            </div>
+            <h3 class="mt-3 font-display font-bold text-xl sm:text-2xl text-surf-charcoal">
+              5G-Era Mobile Network Cost Evolution
+            </h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-surf-slate leading-relaxed">
+              Moving from 4G to baseline 5G drives total network cost up by <strong class="text-surf-flame">+71%</strong>, led by RAN hardware and energy consumption. Even after software optimization, costs remain <strong class="text-surf-charcoal">+39%</strong> higher.
+            </p>
+
+            <!-- Interactive Stacked Bar Chart -->
+            <div class="mt-5">
+              <svg viewBox="0 0 420 265" class="w-full h-auto" role="img" aria-label="GSMA 5G-Era Mobile Network Cost Evolution stacked bar chart: 4G Reference Case 100, 5G Baseline Case 171 (+71%), 5G Optimized Case 139 (+39%)">
+                <g stroke="#F4F4F5" stroke-width="1">
+                  <line x1="42" y1="225" x2="396" y2="225"/>
+                  <line x1="42" y1="180" x2="396" y2="180"/>
+                  <line x1="42" y1="135" x2="396" y2="135"/>
+                  <line x1="42" y1="90" x2="396" y2="90"/>
+                  <line x1="42" y1="45" x2="396" y2="45"/>
+                </g>
+                <g font-family="Inter, sans-serif" font-size="9.5" fill="#71717A" text-anchor="end">
+                  <text x="35" y="228">0</text>
+                  <text x="35" y="183">45</text>
+                  <text x="35" y="138">90</text>
+                  <text x="35" y="93">135</text>
+                  <text x="35" y="48">180</text>
+                </g>
+
+                <!-- Callout Pills -->
+                <rect x="116" y="12" width="58" height="22" rx="11" fill="#FFF7ED" stroke="#EA580C" stroke-width="1.4"/>
+                <text x="145" y="26.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#EA580C">+71%</text>
+                <path d="M98 118 L184 52" stroke="#71717A" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+                <rect x="248" y="34" width="58" height="22" rx="11" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+                <text x="277" y="48.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#B45309">+39%</text>
+                <path d="M234 96 L316 84" stroke="#71717A" stroke-width="1.4" stroke-dasharray="4 4"/>
+
+                <!-- Bar 1: 4G Reference Case (100) -->
+                <g class="cursor-pointer" onclick="updateGsmaNote('4g')">
+                  <text x="86" y="116" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#18181B">100</text>
+                  <rect x="61" y="179" width="50" height="46" fill="#18181B"/>
+                  <text x="86" y="206" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">46</text>
+                  <rect x="61" y="167" width="50" height="12" fill="#52525B"/>
+                  <text x="86" y="176" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">12</text>
+                  <rect x="61" y="157" width="50" height="10" fill="#A1A1AA"/>
+                  <rect x="61" y="134" width="50" height="23" fill="#F59E0B"/>
+                  <text x="86" y="149" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">23</text>
+                  <rect x="61" y="125" width="50" height="9" rx="3" fill="#E4E4E7"/>
+                  <text x="86" y="242" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#18181B">4G Reference</text>
+                </g>
+
+                <!-- Bar 2: 5G Baseline Case (171) -->
+                <g class="cursor-pointer" onclick="updateGsmaNote('base')">
+                  <text x="208" y="45" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#EA580C">171</text>
+                  <rect x="183" y="149" width="50" height="76" fill="#18181B"/>
+                  <text x="208" y="191" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">76</text>
+                  <rect x="183" y="130" width="50" height="19" fill="#52525B"/>
+                  <text x="208" y="143" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">19</text>
+                  <rect x="183" y="119" width="50" height="11" fill="#A1A1AA"/>
+                  <text x="208" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.5" font-weight="700" fill="#18181B">11</text>
+                  <rect x="183" y="64" width="50" height="55" fill="#EA580C"/>
+                  <text x="208" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">55</text>
+                  <rect x="183" y="54" width="50" height="10" rx="3" fill="#E4E4E7"/>
+                  <text x="208" y="242" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#EA580C">5G Baseline</text>
+                </g>
+
+                <!-- Bar 3: 5G Optimized Case (139) -->
+                <g class="cursor-pointer" onclick="updateGsmaNote('opt')">
+                  <text x="330" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#18181B">139</text>
+                  <rect x="305" y="158" width="50" height="67" fill="#18181B"/>
+                  <text x="330" y="195" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">67</text>
+                  <rect x="305" y="141" width="50" height="17" fill="#52525B"/>
+                  <text x="330" y="153" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">17</text>
+                  <rect x="305" y="132" width="50" height="9" fill="#A1A1AA"/>
+                  <rect x="305" y="93" width="50" height="39" fill="#F59E0B"/>
+                  <text x="330" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#18181B">39</text>
+                  <rect x="305" y="86" width="50" height="7" rx="3" fill="#E4E4E7"/>
+                  <text x="330" y="242" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#18181B">5G Optimized</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Legend Pills -->
+            <div class="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+              <span class="px-2.5 py-1 rounded-full bg-zinc-900 text-white">RAN Infrastructure</span>
+              <span class="px-2.5 py-1 rounded-full bg-surf-flame text-white">Energy Draw</span>
+              <span class="px-2.5 py-1 rounded-full bg-zinc-600 text-white">Backhaul</span>
+              <span class="px-2.5 py-1 rounded-full bg-zinc-200 text-zinc-800">Core &amp; Other</span>
+            </div>
+          </div>
+
+          <div id="gsma-status-pill" class="mt-4 rounded-full bg-surf-stone px-4 py-2.5 text-xs text-surf-slate">
+            <strong class="text-surf-flame">Key Takeaway:</strong> RAN hardware &amp; power dominate TCO—requiring RF-domain efficiency.
+          </div>
+        </div>
+
+        <!-- Right (7 cols): GUARANTEED-VISIBLE INTERACTIVE GLOBAL MAP (Inline SVG Continents + HTML5 Canvas Particle & Wave Engine) -->
+        <div class="lg:col-span-7 stadium-panel bg-[#0B1120] text-white p-6 sm:p-8 shadow-2xl shadow-slate-950/30 border border-slate-800 flex flex-col justify-between">
+          <div>
+            <!-- Header Row: Title & Interactive Controls -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span id="map-badge-pill" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/40 text-fuchsia-300 text-xs font-bold transition-colors duration-300">
+                  <span class="w-2 h-2 rounded-full bg-fuchsia-400"></span>
+                  2026 Status Quo &bull; Ookla&reg; 5G SA
+                </span>
+                <h3 id="map-panel-title" class="mt-2.5 font-display font-bold text-xl sm:text-2xl text-white">
+                  The Global 5G SA Footprint in 2026 | Ookla&reg;
+                </h3>
+              </div>
+
+              <!-- Two Pill Toggle Buttons -->
+              <div class="inline-flex flex-wrap rounded-full bg-slate-900/95 p-1 border border-slate-700/90 shadow-inner" role="tablist" aria-label="Global Connectivity Map State">
+                <button
+                  type="button"
+                  id="map-btn-2026"
+                  onclick="setGlobalMapState(0)"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-fuchsia-600 text-white shadow-sm transition"
+                >
+                  2026 Status Quo (Ookla&reg; 5G SA)
+                </button>
+                <button
+                  type="button"
+                  id="map-btn-vision"
+                  onclick="setGlobalMapState(100)"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-300 hover:text-white transition"
+                >
+                  Transform to SurfWave Vision
+                </button>
+              </div>
+            </div>
+
+            <p id="map-panel-caption" class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              High-capacity 5G Standalone remains concentrated in dense metropolitan hubs—leaving rural communities, agricultural regions, and sprawling industrial properties underserved.
+            </p>
+
+            <!-- GUARANTEED-VISIBLE DUAL-LAYER MAP CONTAINER (Explicit Height: 340px mobile, 460px desktop) -->
+            <div id="global-map-container" class="global-map-stage relative mt-4 w-full rounded-[28px] overflow-hidden bg-[#0B1120] border border-slate-700/80 shadow-inner">
+
+              <!-- LAYER A: Crisp Inline SVG Continental Land Polygons (#1E293B fill with #475569 borders) -->
+              <svg
+                id="global-continents-svg"
+                viewBox="0 0 1000 500"
+                preserveAspectRatio="none"
+                class="absolute inset-0 w-full h-full block pointer-events-none"
+                role="img"
+                aria-label="World map showing North America, South America, Europe, Africa, Asia, and Australia"
+              >
+                <rect width="1000" height="500" fill="#0B1120"/>
+
+                <!-- Latitude / Longitude Graticule -->
+                <g stroke="#1E293B" stroke-width="1" fill="none" opacity="0.85">
+                  <line x1="0" y1="250" x2="1000" y2="250"/>
+                  <line x1="0" y1="150" x2="1000" y2="150" stroke-dasharray="4 6"/>
+                  <line x1="0" y1="350" x2="1000" y2="350" stroke-dasharray="4 6"/>
+                  <line x1="500" y1="0" x2="500" y2="500"/>
+                  <line x1="250" y1="0" x2="250" y2="500" stroke-dasharray="4 6"/>
+                  <line x1="750" y1="0" x2="750" y2="500" stroke-dasharray="4 6"/>
+                </g>
+
+                <!-- Recognizable Continents: #1E293B Slate-Indigo Fill + #475569 Crisp Borders -->
+                <g fill="#1E293B" stroke="#475569" stroke-width="1.5" stroke-linejoin="round">
+                  <!-- North America (Alaska, Canada, USA, Mexico, Central America) -->
+                  <path d="M52,92 L92,72 L145,62 L212,56 L278,66 L310,92 L292,120 L318,142 L294,172 L262,196 L236,226 L218,242 L232,268 L248,282 L226,286 L202,262 L176,242 L156,214 L138,180 L118,148 L88,122 L48,116 Z"/>
+                  <!-- Canadian Arctic Archipelago & Greenland -->
+                  <path d="M214,34 L252,28 L266,44 L232,50 Z"/>
+                  <path d="M318,36 L378,26 L402,54 L368,84 L332,76 Z"/>
+
+                  <!-- South America -->
+                  <path d="M252,288 L292,285 L334,306 L368,338 L358,382 L328,424 L298,464 L276,482 L264,458 L260,414 L248,370 L238,328 Z"/>
+
+                  <!-- UK & Ireland -->
+                  <path d="M442,110 L458,104 L464,126 L444,132 Z"/>
+
+                  <!-- Europe & Scandinavia -->
+                  <path d="M468,78 L506,54 L542,62 L538,92 L564,98 L582,122 L574,156 L546,172 L516,175 L488,178 L462,172 L454,148 L472,130 L480,106 Z"/>
+
+                  <!-- Africa & Madagascar -->
+                  <path d="M454,188 L510,185 L560,198 L590,236 L612,264 L590,304 L574,352 L548,402 L522,414 L504,376 L496,324 L478,292 L442,278 L428,240 L438,210 Z"/>
+                  <path d="M600,350 L614,346 L612,380 L598,380 Z"/>
+
+                  <!-- Asia (Russia, Middle East, India, China, Southeast Asia) -->
+                  <path d="M572,76 L652,54 L752,52 L852,64 L932,84 L950,108 L902,130 L876,158 L860,192 L832,224 L796,244 L774,278 L752,270 L738,238 L716,230 L692,274 L674,270 L658,226 L626,218 L598,232 L576,204 L584,172 L574,142 Z"/>
+                  <!-- Japan -->
+                  <path d="M886,146 L900,140 L898,174 L882,180 Z"/>
+                  <!-- Maritime Southeast Asia / Indonesia -->
+                  <path d="M768,286 L812,292 L842,304 L820,316 L774,308 Z"/>
+
+                  <!-- Australia & New Zealand -->
+                  <path d="M810,334 L868,326 L916,348 L926,392 L894,424 L840,422 L808,392 L800,358 Z"/>
+                  <path d="M944,422 L960,416 L954,444 L938,446 Z"/>
+                </g>
+              </svg>
+
+              <!-- LAYER B: Overlaid Animated HTML5 Canvas Particle & RF Wavefront Engine -->
+              <canvas id="global-footprint-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+              <!-- Overlay Corner Status Badges -->
+              <div class="pointer-events-none absolute top-3.5 left-4 right-4 flex items-center justify-between text-xs font-bold">
+                <span id="canvas-corner-title" class="px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-sm border border-slate-700/80 text-white">
+                  The Global 5G SA Footprint in 2026
+                </span>
+                <span id="canvas-corner-source" class="px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-sm border border-fuchsia-500/40 text-fuchsia-300">
+                  Ookla&reg; 2026
+                </span>
+              </div>
+            </div>
+
+            <!-- Interactive Transformation Slider + Animate Transformation Button -->
+            <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div class="flex-1 rounded-full bg-slate-900 border border-slate-700/90 px-4 py-2.5 flex items-center gap-3">
+                <span class="text-[11px] font-bold text-fuchsia-300 whitespace-nowrap">0% 2026 Footprint</span>
+                <input
+                  id="map-transform-slider"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="0"
+                  aria-label="Transform from 0% 2026 Ookla 5G SA Footprint to 100% SurfWave Connected World Vision"
+                  oninput="setGlobalMapState(this.value)"
+                  class="w-full h-2 rounded-full bg-slate-700 accent-amber-400 cursor-pointer"
+                />
+                <span class="text-[11px] font-bold text-amber-300 whitespace-nowrap">100% Connected World</span>
+              </div>
+
+              <button
+                type="button"
+                id="map-animate-btn"
+                onclick="toggleMapAnimation()"
+                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-surf-charcoal bg-gradient-to-r from-amber-300 to-orange-400 hover:from-amber-200 hover:to-orange-300 shadow-lg shadow-amber-500/20 transition shrink-0"
+              >
+                <span id="map-animate-icon">&#9654;</span>
+                <span id="map-animate-label">Animate Transformation</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Legend Pills & Attribution Footer -->
+          <div class="mt-4 pt-3.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+            <div id="map-footer-pills" class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-200 font-semibold">
+                <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400"></span>
+                Urban 5G SA Footprint
+              </span>
+              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-800 text-slate-300 font-semibold">
+                <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                Underserved Rural &amp; Industrial Regions
+              </span>
+            </div>
+            <span id="map-source-label" class="text-slate-400 font-semibold">
+              Sub-6 GHz Reach Without Heavy Infrastructure &bull; Source: Ookla&reg; (2026)
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Three-Ring SurfWave Convergence Diagram -->
+      <div class="mt-20 text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-surf-flame">Market &amp; Physics Convergence</span>
+        <h3 class="mt-2 font-display font-extrabold text-2xl sm:text-3xl text-surf-charcoal">
+          Where Industry Pain Meets RF Computational Layer Maturity
+        </h3>
+
+        <div class="mt-8 max-w-4xl mx-auto">
+          <svg viewBox="0 0 760 356" class="w-full h-auto mx-auto" role="img" aria-label="Three intersecting circles: 5G Limits, 6G Uncertainty, and Technology Maturity converging at SurfWave Opportunity">
+            <defs>
+              <radialGradient id="convFlame" cx="50%" cy="50%" r="50%">
+                <stop offset="62%" stop-color="#EA580C" stop-opacity="0.04"/>
+                <stop offset="100%" stop-color="#EA580C" stop-opacity="0.18"/>
+              </radialGradient>
+              <radialGradient id="convAmber" cx="50%" cy="50%" r="50%">
+                <stop offset="62%" stop-color="#F59E0B" stop-opacity="0.04"/>
+                <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.18"/>
+              </radialGradient>
+              <radialGradient id="convEmerald" cx="50%" cy="50%" r="50%">
+                <stop offset="62%" stop-color="#15803D" stop-opacity="0.04"/>
+                <stop offset="100%" stop-color="#15803D" stop-opacity="0.16"/>
+              </radialGradient>
+              <radialGradient id="convCenterGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#F97316" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Circle 1: 5G Limits -->
+            <circle cx="290" cy="136" r="116" fill="url(#convFlame)" stroke="#EA580C" stroke-width="2.2"/>
+            <text x="234" y="114" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800" fill="#18181B">5G</text>
+            <text x="234" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800" fill="#EA580C">Limits</text>
+            <text x="234" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#52525B">+71% TCO &amp; Rural Gaps</text>
+
+            <!-- Circle 2: 6G Uncertainty -->
+            <circle cx="470" cy="136" r="116" fill="url(#convAmber)" stroke="#F59E0B" stroke-width="2.2"/>
+            <text x="526" y="114" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800" fill="#18181B">6G</text>
+            <text x="526" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800" fill="#D97706">Uncertainty</text>
+            <text x="526" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#52525B">Scalable Sub-6 &amp; Beyond</text>
+
+            <!-- Circle 3: Technology Maturity -->
+            <circle cx="380" cy="230" r="116" fill="url(#convEmerald)" stroke="#15803D" stroke-width="2.2"/>
+            <text x="380" y="292" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800" fill="#18181B">Technology</text>
+            <text x="380" y="310" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800" fill="#15803D">Maturity</text>
+
+            <!-- Center Intersection Pill -->
+            <circle cx="380" cy="174" r="54" fill="url(#convCenterGlow)"/>
+            <rect x="304" y="154" width="152" height="44" rx="22" fill="#18181B" stroke="#F97316" stroke-width="2"/>
+            <text x="380" y="173" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">SurfWave</text>
+            <text x="380" y="188" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#FBBF24">Opportunity</text>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Curved SVG Wave Divider into Crisp White (#FFFFFF) -->
+    <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
+      <svg viewBox="0 0 1440 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-16">
+        <path d="M0 40C380 -10 740 82 1120 34C1280 14 1380 26 1440 36V72H0V40Z" fill="#FFFFFF"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. HOW IT WORKS SECTION (CRISP WHITE #FFFFFF)
+  ========================================================== -->
+  <section id="how-it-works" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- CRT-to-LCD Industry Analogy -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-orange-50 text-surf-flame text-xs font-bold uppercase tracking-wider">
+            How It Works &bull; Wave-Domain Engineering
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-surf-charcoal tracking-tight leading-tight">
+            We Break the Old Rule That Better Wireless Performance Requires <span class="text-surf-flame">More Antennas and More Hardware.</span>
+          </h2>
+          <p class="text-base sm:text-lg text-surf-slate leading-relaxed">
+            Just as the display industry replaced bulky, power-hungry CRTs with thin, programmable LCD layers that shape light efficiently as it is transmitted, SurfWave applies the same principle to radio signals—placing a thin intelligent computational layer in front of a simple feed to shape the outgoing wave in the RF domain at the speed of light.
+          </p>
+        </div>
+
+        <!-- Organic Pill Comparison -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-full bg-surf-stone px-6 py-4 flex items-center justify-between gap-4 border border-zinc-200/80">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block">Legacy Status Quo (CRT-Era RF)</span>
+              <span class="text-sm font-bold text-surf-charcoal">Dense Active Arrays &bull; High Power &amp; Heat</span>
+            </div>
+            <span class="px-3.5 py-1 rounded-full bg-white text-xs font-semibold text-surf-slate shadow-sm">Hardware-Heavy</span>
+          </div>
+
+          <div class="rounded-full bg-gradient-to-r from-orange-50 to-amber-50 px-6 py-4 flex items-center justify-between gap-4 border border-orange-200/90">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-surf-flame block">SurfWave Architecture (LCD-Era RF)</span>
+              <span class="text-sm font-bold text-surf-charcoal">Simple Feed + Thin Computational Layer</span>
+            </div>
+            <span class="px-3.5 py-1 rounded-full bg-surf-flame text-xs font-semibold text-white shadow-sm">~75% Less RF HW</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 3-Pill Switcher -->
+      <div class="mt-14">
+        <div class="flex flex-wrap justify-center gap-3" role="tablist">
+          <button
+            type="button"
+            id="how-pill-1"
+            onclick="setHowPill(1)"
+            class="px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-surf-charcoal text-white shadow-md transition"
+          >
+            Downlink Throughput &amp; Energy Efficiency
+          </button>
+          <button
+            type="button"
+            id="how-pill-2"
+            onclick="setHowPill(2)"
+            class="px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-surf-stone text-surf-slate hover:text-surf-charcoal transition"
+          >
+            Efficiency vs. Throughput Quadrant
+          </button>
+          <button
+            type="button"
+            id="how-pill-3"
+            onclick="setHowPill(3)"
+            class="px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-surf-stone text-surf-slate hover:text-surf-charcoal transition"
+          >
+            Plug-and-Play Property Topology
+          </button>
+        </div>
+
+        <!-- PILL (a): Downlink Throughput & Energy Efficiency Comparison Chart -->
+        <div id="how-view-1" class="mt-10 stadium-panel bg-surf-stone p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+            <div class="lg:col-span-6 bg-white rounded-[36px] p-6 sm:p-8 shadow-lg shadow-stone-200/50">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="font-display font-bold text-lg sm:text-xl text-surf-charcoal">Downlink Throughput &amp; Energy Efficiency</h3>
+                <span class="px-3 py-1 rounded-full bg-orange-50 text-surf-flame text-xs font-bold">25% RF Hardware</span>
+              </div>
+              <p class="text-xs text-surf-slate mb-4">
+                System-level simulation comparing SurfWave Design (400 Mbps; ~10&times; Mbps per 100W) against an equivalent-aperture Conventional Digital 5G Design (200 Mbps).
+              </p>
+
+              <svg viewBox="0 0 460 245" class="w-full h-auto" role="img" aria-label="Grouped bar chart comparing SurfWave Design (400 Mbps throughput, ~275 Mbps/100W energy efficiency) vs Conventional Digital 5G Design (200 Mbps throughput, ~22 Mbps/100W energy efficiency)">
+                <g stroke="#F4F4F5" stroke-width="1.2">
+                  <line x1="48" y1="195" x2="430" y2="195"/>
+                  <line x1="48" y1="155" x2="430" y2="155"/>
+                  <line x1="48" y1="115" x2="430" y2="115"/>
+                  <line x1="48" y1="75" x2="430" y2="75"/>
+                  <line x1="48" y1="35" x2="430" y2="35"/>
+                </g>
+                <g font-family="Inter, sans-serif" font-size="10" fill="#71717A" text-anchor="end">
+                  <text x="40" y="199">0</text>
+                  <text x="40" y="159">100</text>
+                  <text x="40" y="119">200</text>
+                  <text x="40" y="79">300</text>
+                  <text x="40" y="39">400</text>
+                </g>
+
+                <!-- Group 1: Throughput (Mbps) -->
+                <rect x="82" y="35" width="46" height="160" rx="12" fill="#EA580C"/>
+                <text x="105" y="27" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#EA580C">400</text>
+
+                <rect x="138" y="115" width="46" height="80" rx="12" fill="#18181B"/>
+                <text x="161" y="107" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#18181B">200</text>
+                <text x="133" y="216" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#18181B">Throughput (Mbps)</text>
+
+                <!-- Group 2: Energy Efficiency (~10x Mbps per 100W) -->
+                <rect x="266" y="85" width="46" height="110" rx="12" fill="#F59E0B"/>
+                <text x="289" y="77" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#D97706">~275</text>
+
+                <rect x="322" y="186" width="46" height="9" rx="4.5" fill="#18181B"/>
+                <text x="345" y="179" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#18181B">~27</text>
+                <text x="317" y="216" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#18181B">Energy Efficiency (Mbps/100W)</text>
+              </svg>
+
+              <div class="mt-2 flex items-center justify-center gap-6 text-xs font-semibold">
+                <span class="flex items-center gap-2 text-surf-charcoal"><span class="w-3 h-3 rounded-full bg-surf-flame"></span>SurfWave Design</span>
+                <span class="flex items-center gap-2 text-surf-slate"><span class="w-3 h-3 rounded-full bg-surf-charcoal"></span>Conventional Digital 5G Design</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-5">
+              <span class="px-3.5 py-1 rounded-full bg-emerald-50 text-surf-emerald text-xs font-bold uppercase tracking-wider">
+                Physics-Consistent Validation
+              </span>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-surf-charcoal">
+                2&times; Higher Downlink Throughput &amp; ~10&times; Better Energy Efficiency
+              </h3>
+              <p class="text-sm sm:text-base text-surf-slate leading-relaxed">
+                By eliminating redundant active RF chains and power-hungry phase-shifter networks, SurfWave converts input power directly into focused radiation—delivering <strong class="text-surf-charcoal">400 Mbps</strong> downlink throughput (vs. 200 Mbps baseline) and <strong class="text-surf-flame">~10&times; higher Mbps per 100W</strong>.
+              </p>
+              <div class="flex flex-wrap gap-2.5 text-xs font-semibold">
+                <span class="px-4 py-2 rounded-full bg-white text-surf-charcoal shadow-sm">~75% Fewer Active RF Chains</span>
+                <span class="px-4 py-2 rounded-full bg-white text-surf-emerald shadow-sm">Lower Thermal &amp; Cooling Load</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PILL (b): Efficiency vs. Throughput Quadrant -->
+        <div id="how-view-2" class="hidden mt-10 stadium-panel bg-surf-stone p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="px-3.5 py-1 rounded-full bg-orange-100 text-surf-flame text-xs font-bold uppercase tracking-wider">
+                Breaking the Hardware Trade-Off
+              </span>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-surf-charcoal">
+                High Throughput &amp; High Energy Efficiency Together
+              </h3>
+              <p class="text-sm sm:text-base text-surf-slate leading-relaxed">
+                <strong class="text-surf-charcoal">Digital 5G Antennas</strong> achieve high throughput only by scaling active RF chains—creating high power draw and heat. <strong class="text-surf-charcoal">Hybrid 5G Antennas</strong> cut RF chains at the cost of analog losses and lower throughput.
+              </p>
+              <p class="text-sm sm:text-base text-surf-slate leading-relaxed">
+                SurfWave occupies the <strong class="text-surf-flame font-semibold">top-right quadrant</strong>—delivering high throughput with 8–10&times; higher energy efficiency.
+              </p>
+            </div>
+
+            <div class="lg:col-span-7 bg-white rounded-[36px] p-5 sm:p-8 shadow-lg shadow-stone-200/50">
+              <svg viewBox="0 0 560 330" class="w-full h-auto" role="img" aria-label="2x2 Quadrant plotting SurfWave Design in top-right High Throughput and High Energy Efficiency vs Digital 5G Antenna and Hybrid 5G Antenna">
+                <rect x="280" y="34" width="245" height="131" rx="32" fill="#FFF7ED"/>
+
+                <line x1="40" y1="165" x2="525" y2="165" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+                <polygon points="532,165 520,158 520,172" fill="#18181B"/>
+                <line x1="280" y1="295" x2="280" y2="34" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+                <polygon points="280,26 273,38 287,38" fill="#18181B"/>
+
+                <text x="280" y="18" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#18181B">High Throughput</text>
+                <text x="280" y="318" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#71717A">Low Throughput</text>
+                <text x="42" y="185" text-anchor="start" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#71717A">Low Energy Efficiency</text>
+                <text x="522" y="185" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="800" fill="#15803D">High Energy Efficiency</text>
+
+                <!-- Digital 5G -->
+                <g transform="translate(148, 86)">
+                  <circle cx="0" cy="0" r="16" fill="#71717A"/>
+                  <text x="0" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#52525B">Digital 5G</text>
+                  <text x="0" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#71717A">High Power &amp; Cost</text>
+                </g>
+
+                <!-- Hybrid 5G -->
+                <g transform="translate(185, 224)">
+                  <circle cx="0" cy="0" r="16" fill="#D4D4D8"/>
+                  <text x="0" y="34" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#71717A">Hybrid 5G</text>
+                  <text x="0" y="50" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#A1A1AA">Analog Loss &amp; Complexity</text>
+                </g>
+
+                <!-- SurfWave -->
+                <g transform="translate(415, 82)">
+                  <circle cx="0" cy="0" r="28" fill="#F97316" opacity="0.22" class="beam-breathe"/>
+                  <circle cx="0" cy="0" r="18" fill="#EA580C"/>
+                  <text x="0" y="36" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="800" fill="#EA580C">SurfWave Design</text>
+                  <text x="0" y="53" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#18181B">~75% Fewer Active RF Chains</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- PILL (c): Plug-and-Play Property Topology -->
+        <div id="how-view-3" class="hidden mt-10 stadium-panel bg-surf-stone p-6 sm:p-10">
+          <div class="text-center max-w-2xl mx-auto mb-6">
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-surf-charcoal">
+              Plug-and-Play Property Topology
+            </h3>
+            <p class="mt-2 text-sm sm:text-base text-surf-slate">
+              Plugs straight into existing backhaul at the head end—extending reliable wireless coverage into steel barns and across active fields.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-[36px] p-4 sm:p-8 shadow-lg shadow-stone-200/50">
+            <svg viewBox="0 0 880 230" class="w-full h-auto" role="img" aria-label="Plug-and-Play Property Topology: Existing Backhaul at Head End to SurfWave Hub to Ethernet/PoE Barn Bridges & Field Coverage">
+              <!-- Node 1: Existing Backhaul at Head End -->
+              <g transform="translate(16, 42)">
+                <rect x="0" y="0" width="200" height="146" rx="36" fill="#FAFAF9" stroke="#E4E4E7" stroke-width="1.5"/>
+                <circle cx="100" cy="40" r="18" fill="#18181B"/>
+                <text x="100" y="45" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF">01</text>
+                <text x="100" y="78" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#18181B">Existing Backhaul</text>
+                <text x="100" y="96" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#52525B">at Head End (Fiber / FWA)</text>
+                <rect x="40" y="112" width="120" height="22" rx="11" fill="#E4E4E7"/>
+                <text x="100" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#18181B">Main Property Drop</text>
+              </g>
+
+              <!-- Arrow 1 -> 2 -->
+              <path d="M222 115 H256" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
+              <polygon points="262,115 252,109 252,121" fill="#18181B"/>
+
+              <!-- Node 2: SurfWave Hub -->
+              <g transform="translate(266, 32)">
+                <rect x="0" y="0" width="206" height="166" rx="40" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+                <circle cx="103" cy="42" r="20" fill="#EA580C"/>
+                <text x="103" y="47" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">02</text>
+                <text x="103" y="82" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" fill="#18181B">SurfWave Hub</text>
+                <text x="103" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="#52525B">RF-Domain Wave Shaping</text>
+                <rect x="30" y="126" width="146" height="24" rx="12" fill="#EA580C"/>
+                <text x="103" y="141" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">PoE / UPS Compatible</text>
+              </g>
+
+              <!-- Focused RF Beams Zone -->
+              <g transform="translate(478, 65)">
+                <path d="M6 34 Q76 14 146 28" fill="none" stroke="#EA580C" stroke-width="2.5" class="wave-flow"/>
+                <path d="M6 50 Q76 50 146 50" fill="none" stroke="#F59E0B" stroke-width="2.5" class="wave-flow"/>
+                <path d="M6 66 Q76 86 146 72" fill="none" stroke="#15803D" stroke-width="2.5" class="wave-flow"/>
+                <rect x="12" y="88" width="128" height="24" rx="12" fill="#FEF3C7"/>
+                <text x="76" y="103" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#92400E">Dynamic Focused Beams</text>
+              </g>
+
+              <!-- Node 3: Ethernet/PoE Barn Bridges & Field Coverage -->
+              <g transform="translate(634, 32)">
+                <rect x="0" y="0" width="230" height="166" rx="40" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/>
+                <circle cx="115" cy="42" r="20" fill="#15803D"/>
+                <text x="115" y="47" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">03</text>
+                <text x="115" y="82" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#18181B">Ethernet/PoE Barn Bridges</text>
+                <text x="115" y="99" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#15803D">&amp; Field Coverage</text>
+                <text x="115" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52525B">Indoor Wi-Fi, Robots, Tractors &amp; Sensors</text>
+                <rect x="42" y="132" width="146" height="22" rx="11" fill="#15803D"/>
+                <text x="115" y="146" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">&lt; 100 ms Target Latency</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. APPLICATIONS: BEACHHEAD TO PLATFORM (WARM STONE #FAFAF9)
+  ========================================================== -->
+  <section id="applications" class="relative bg-surf-stone pt-20 pb-24 lg:pt-28 lg:pb-32">
+    <!-- Top Curved Wave Divider from White -->
+    <div class="absolute top-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
+      <svg viewBox="0 0 1440 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-14">
+        <path d="M0 0H1440V28C1120 74 720 -16 320 34C160 54 60 44 0 32V0Z" fill="#FFFFFF"/>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-emerald-100/80 text-surf-emerald text-xs font-bold uppercase tracking-wider">
+          Applications &bull; Beachhead to Platform
+        </span>
+        <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-surf-charcoal tracking-tight">
+          Built for Demanding Real-World Environments. Ready to Scale.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-surf-slate">
+          From our agricultural and rural connectivity beachhead to industrial sites, commercial cellular networks, and edge AI inference.
+        </p>
+      </div>
+
+      <!-- Interactive 4-Pill Market Switcher -->
+      <div class="mt-10 flex flex-wrap justify-center gap-3" role="tablist">
+        <button
+          type="button"
+          id="app-pill-1"
+          onclick="setAppPill(1)"
+          class="px-5 py-3 rounded-full text-xs sm:text-sm font-bold bg-surf-emerald text-white shadow-md shadow-emerald-900/15 transition flex items-center gap-2"
+        >
+          <span class="w-2 h-2 rounded-full bg-white"></span>
+          Smart Agriculture &amp; Rural Connectivity
+        </button>
+        <button
+          type="button"
+          id="app-pill-2"
+          onclick="setAppPill(2)"
+          class="px-5 py-3 rounded-full text-xs sm:text-sm font-bold bg-white text-surf-slate hover:text-surf-charcoal shadow-sm transition flex items-center gap-2"
+        >
+          <span class="w-2 h-2 rounded-full bg-surf-flame"></span>
+          Industrial, Warehousing &amp; Mining
+        </button>
+        <button
+          type="button"
+          id="app-pill-3"
+          onclick="setAppPill(3)"
+          class="px-5 py-3 rounded-full text-xs sm:text-sm font-bold bg-white text-surf-slate hover:text-surf-charcoal shadow-sm transition flex items-center gap-2"
+        >
+          <span class="w-2 h-2 rounded-full bg-surf-amber"></span>
+          Commercial Cellular 5G/6G
+        </button>
+        <button
+          type="button"
+          id="app-pill-4"
+          onclick="setAppPill(4)"
+          class="px-5 py-3 rounded-full text-xs sm:text-sm font-bold bg-white text-surf-slate hover:text-surf-charcoal shadow-sm transition flex items-center gap-2"
+        >
+          <span class="w-2 h-2 rounded-full bg-surf-charcoal"></span>
+          Edge AI &amp; Distributed Sensing
+        </button>
+      </div>
+
+      <!-- Market (a): Smart Agriculture & Rural Connectivity -->
+      <div id="app-view-1" class="mt-10 stadium-panel bg-white p-7 sm:p-11 shadow-xl shadow-stone-200/50">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-surf-emerald text-xs font-bold uppercase tracking-wider">
+              Beachhead Market &bull; Zero-IT Connectivity-as-a-Service
+            </span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-surf-charcoal">
+              Whole-Farm Coverage Through Steel Barns &amp; Shelterbelts Without Trenching
+            </h3>
+            <p class="text-surf-slate leading-relaxed">
+              Modern dairy and crop operations stall when steel barns, tree shelterbelts, and wide acreage block signals—forcing growers to choose between expensive trenching or unreliable connectivity. SurfWave delivers turnkey, zero-IT Connectivity-as-a-Service (CaaS) from a central head-end hub and compact barn bridges.
+            </p>
+            <div class="space-y-3 pt-1 text-sm text-zinc-700">
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 w-6 h-6 rounded-full bg-emerald-100 text-surf-emerald flex items-center justify-center shrink-0 font-bold text-xs">&#10003;</span>
+                <span><strong>Steel Barns &amp; Shelterbelt Penetration:</strong> Shapes high-gain sub-6 GHz beams around tree lines and into metal/concrete barns to keep robotic milking systems online at <strong>&lt; 100 ms latency</strong>.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 w-6 h-6 rounded-full bg-emerald-100 text-surf-emerald flex items-center justify-center shrink-0 font-bold text-xs">&#10003;</span>
+                <span><strong>Autonomous Tractors &amp; Drones:</strong> Dynamically steers energy toward moving field equipment, autonomous weeders, and aerial drones without manual dish aiming.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 w-6 h-6 rounded-full bg-emerald-100 text-surf-emerald flex items-center justify-center shrink-0 font-bold text-xs">&#10003;</span>
+                <span><strong>Zero-IT CaaS Delivery:</strong> Plugs directly into existing indoor Wi-Fi and farm systems with UPS/solar-ready power efficiency.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-full bg-emerald-50/90 px-7 py-5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold text-surf-emerald">Robotic Milking &amp; Control</div>
+                <div class="font-display font-extrabold text-2xl text-surf-charcoal">&lt; 100 ms</div>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-white text-xs font-bold text-surf-emerald shadow-sm">Deterministic Link</span>
+            </div>
+            <div class="rounded-full bg-orange-50/90 px-7 py-5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold text-surf-flame">Delivery Model</div>
+                <div class="font-display font-extrabold text-2xl text-surf-charcoal">Zero-IT CaaS</div>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-white text-xs font-bold text-surf-flame shadow-sm">No Trenching</span>
+            </div>
+            <div class="rounded-full bg-amber-50/90 px-7 py-5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold text-amber-800">Power Footprint</div>
+                <div class="font-display font-extrabold text-2xl text-surf-charcoal">UPS &amp; Solar Ready</div>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-white text-xs font-bold text-amber-800 shadow-sm">8–10&times; Efficient</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Market (b): Industrial, Warehousing & Mining -->
+      <div id="app-view-2" class="hidden mt-10 stadium-panel bg-white p-7 sm:p-11 shadow-xl shadow-stone-200/50">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-50 text-surf-flame text-xs font-bold uppercase tracking-wider">
+              Metal-Dense Facilities &amp; Heavy Industry
+            </span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-surf-charcoal">
+              Deterministic &lt;100 ms Connectivity Across Metal-Dense Facilities &amp; AGVs
+            </h3>
+            <p class="text-surf-slate leading-relaxed">
+              Steel racking, heavy machinery, stacked containers, and open-pit terrain create severe reflections and blind spots that stall autonomous guided vehicles (AGVs) and industrial telemetry. SurfWave focuses RF energy around metallic obstructions with fewer access points and lower installation overhead.
+            </p>
+            <div class="space-y-3 pt-1 text-sm text-zinc-700">
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 w-6 h-6 rounded-full bg-orange-100 text-surf-flame flex items-center justify-center shrink-0 font-bold text-xs">&#10003;</span>
+                <span><strong>Deterministic &lt;100 ms AGV &amp; Robotics Links:</strong> Maintains continuous handoff and telemetry for mobile robotics across obstructed aisles and yards.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 w-6 h-6 rounded-full bg-orange-100 text-surf-flame flex items-center justify-center shrink-0 font-bold text-xs">&#10003;</span>
+                <span><strong>Lower Access Point Density:</strong> Higher directional gain and dynamic beam adaptation cover wider industrial footprints per hub.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-full bg-orange-50/90 px-7 py-5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold text-surf-flame">AGV &amp; Telemetry Latency</div>
+                <div class="font-display font-extrabold text-2xl text-surf-charcoal">&lt; 100 ms</div>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-white text-xs font-bold text-surf-flame shadow-sm">Multipath Resilient</span>
+            </div>
+            <div class="rounded-full bg-surf-stone px-7 py-5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold text-surf-slate">Active RF Hardware</div>
+                <div class="font-display font-extrabold text-2xl text-surf-charcoal">~75% Reduction</div>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-white text-xs font-bold text-surf-charcoal shadow-sm">Lower CAPEX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Market (c): Commercial Cellular 5G/6G -->
+      <div id="app-view-3" class="hidden mt-10 stadium-panel bg-white p-7 sm:p-11 shadow-xl shadow-stone-200/50">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold uppercase tracking-wider">
+              Commercial Cellular 5G / 6G Infrastructure
+            </span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-surf-charcoal">
+              Lower Radio Unit Power &amp; Thermal Overhead with Extended Cell-Edge Reach
+            </h3>
+            <p class="text-surf-slate leading-relaxed">
+              Integrating SurfWave’s computational layer into Radio Units (RUs) and private-wireless access points replaces power-hungry active phased-array hardware—dramatically cutting power consumption and cooling weight while extending cell-edge reach across suburban and rural corridors.
+            </p>
+            <div class="space-y-3 pt-1 text-sm text-zinc-700">
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 w-6 h-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 font-bold text-xs">&#10003;</span>
+                <span><strong>8–10&times; Lower RU Power &amp; Thermal Overhead:</strong> Reduces electricity OPEX, heat-sink mass, and tower wind-load constraints.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 w-6 h-6 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 font-bold text-xs">&#10003;</span>
+                <span><strong>Extended Cell-Edge Reach:</strong> Achieves 1.5–2&times; spectral efficiency gains with band-selective, operator-controlled wave shaping.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-full bg-amber-50/90 px-7 py-5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold text-amber-800">RU Energy Efficiency</div>
+                <div class="font-display font-extrabold text-2xl text-surf-charcoal">8–10&times; Gain</div>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-white text-xs font-bold text-amber-800 shadow-sm">Lower Thermal Load</span>
+            </div>
+            <div class="rounded-full bg-orange-50/90 px-7 py-5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold text-surf-flame">Spectral Efficiency</div>
+                <div class="font-display font-extrabold text-2xl text-surf-charcoal">1.5–2&times; Gain</div>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-white text-xs font-bold text-surf-flame shadow-sm">Extended Cell Edge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Market (d): Edge AI & Distributed Sensing -->
+      <div id="app-view-4" class="hidden mt-10 stadium-panel bg-white p-7 sm:p-11 shadow-xl shadow-stone-200/50">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-100 text-surf-charcoal text-xs font-bold uppercase tracking-wider">
+              High-Throughput Vision &amp; Real-Time Telemetry
+            </span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-surf-charcoal">
+              Supporting Multi-Camera Computer Vision &amp; Real-Time Edge Telemetry
+            </h3>
+            <p class="text-surf-slate leading-relaxed">
+              Next-generation autonomous machines, smart-city intersections, and distributed environmental sensor grids rely on continuous multi-camera computer vision and low-latency telemetry. SurfWave’s RF-domain wave shaping delivers high uplink headroom and ultra-low power draw for battery- and solar-constrained edge nodes.
+            </p>
+            <div class="space-y-3 pt-1 text-sm text-zinc-700">
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 w-6 h-6 rounded-full bg-zinc-200 text-surf-charcoal flex items-center justify-center shrink-0 font-bold text-xs">&#10003;</span>
+                <span><strong>High-Throughput Multi-Camera Uplink:</strong> Supports live computer vision streams and real-time inference feedback without network congestion.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-0.5 w-6 h-6 rounded-full bg-zinc-200 text-surf-charcoal flex items-center justify-center shrink-0 font-bold text-xs">&#10003;</span>
+                <span><strong>Speed-of-Light RF Wave Shaping:</strong> Enhances link budgets passively in the electromagnetic domain so distributed sensors consume minimal transmit power.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-full bg-surf-stone px-7 py-5 flex items-center justify-between border border-zinc-200/80">
+              <div>
+                <div class="text-xs font-semibold text-surf-slate">Wave-Domain Computation</div>
+                <div class="font-display font-extrabold text-2xl text-surf-charcoal">Speed of Light</div>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-white text-xs font-bold text-surf-charcoal shadow-sm">Multi-Camera Ready</span>
+            </div>
+            <div class="rounded-full bg-emerald-50/90 px-7 py-5 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold text-surf-emerald">Distributed Nodes</div>
+                <div class="font-display font-extrabold text-2xl text-surf-charcoal">Ultra-Low Power</div>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-white text-xs font-bold text-surf-emerald shadow-sm">Real-Time Telemetry</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Curved Wave Divider into Crisp White (#FFFFFF) -->
+    <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none pointer-events-none">
+      <svg viewBox="0 0 1440 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-10 sm:h-16">
+        <path d="M0 36C360 82 720 -14 1080 38C1260 62 1370 50 1440 38V72H0V36Z" fill="#FFFFFF"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. VALIDATION & PEER-REVIEWED IEEE RESEARCH (CRISP WHITE #FFFFFF)
+  ========================================================== -->
+  <section id="validation" class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-orange-50 text-surf-flame text-xs font-bold uppercase tracking-wider">
+          Validation &amp; Peer-Reviewed IEEE Research
+        </span>
+        <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-surf-charcoal tracking-tight">
+          Validated in the Anechoic Chamber. Published in IEEE.
+        </h2>
+        <p class="mt-4 text-base sm:text-lg text-surf-slate leading-relaxed">
+          Grounded in TRL 4 anechoic chamber hardware measurements, physics-consistent system simulations, and <strong class="text-surf-charcoal font-semibold">60+ industry &amp; agricultural stakeholder discovery interviews</strong>.
+        </p>
+      </div>
+
+      <!-- Lab & Simulation Proof Showcase + Privacy-Enhanced YouTube Video Slot -->
+      <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- Left (7 cols): Anechoic Chamber & 24 cm x 40 cm Prototype + Simulation Curves -->
+        <div class="lg:col-span-7 stadium-panel bg-surf-stone p-6 sm:p-8 shadow-lg shadow-stone-200/50 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-3.5 py-1 rounded-full bg-white text-surf-charcoal text-xs font-bold shadow-sm">
+              TRL 4 Lab &amp; Simulation Proof
+            </span>
+            <div class="inline-flex rounded-full bg-white p-1 border border-zinc-200/80 shadow-sm">
+              <button
+                type="button"
+                id="val-pill-proto"
+                onclick="setValTab('proto')"
+                class="px-3.5 py-1 rounded-full text-xs font-semibold bg-surf-flame text-white transition"
+              >
+                24 cm &times; 40 cm Prototype
+              </button>
+              <button
+                type="button"
+                id="val-pill-sim"
+                onclick="setValTab('sim')"
+                class="px-3.5 py-1 rounded-full text-xs font-semibold text-surf-slate hover:text-surf-charcoal transition"
+              >
+                Simulation Curves
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab 1: Anechoic Chamber & 24 cm x 40 cm Prototype -->
+          <div id="val-panel-proto" class="rounded-[28px] overflow-hidden bg-white p-3.5 shadow-sm">
+            <img
+              src="assets/lab-prototype.png"
+              alt="Anechoic chamber testbed and 24 cm by 40 cm metasurface computational-layer prototype"
+              class="w-full h-auto rounded-2xl object-contain"
+              onerror="this.style.display='none'; document.getElementById('lab-proto-svg').classList.remove('hidden');"
+            />
+            <div id="lab-proto-svg" class="hidden">
+              <svg viewBox="0 0 600 285" class="w-full h-auto block" role="img" aria-label="24 cm by 40 cm 480-element metasurface prototype and anechoic chamber measurement setup">
+                <rect width="600" height="285" rx="18" fill="#FAFAF9"/>
+                <g transform="translate(20, 20)">
+                  <rect x="0" y="0" width="268" height="245" rx="22" fill="#FFFFFF" stroke="#E4E4E7"/>
+                  <text x="134" y="24" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#18181B">24 cm &times; 40 cm Prototype</text>
+                  <text x="134" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#EA580C">480-Element Tunable Computational Layer</text>
+                  <rect x="34" y="52" width="200" height="124" rx="10" fill="#F5F5F0" stroke="#A1A1AA" stroke-width="1.2"/>
+                  <g stroke="#D97706" stroke-width="1.3" stroke-dasharray="5 4">
+                    <line x1="52" y1="60" x2="52" y2="168"/>
+                    <line x1="72" y1="60" x2="72" y2="168"/>
+                    <line x1="92" y1="60" x2="92" y2="168"/>
+                    <line x1="112" y1="60" x2="112" y2="168"/>
+                    <line x1="132" y1="60" x2="132" y2="168"/>
+                    <line x1="152" y1="60" x2="152" y2="168"/>
+                    <line x1="172" y1="60" x2="172" y2="168"/>
+                    <line x1="192" y1="60" x2="192" y2="168"/>
+                    <line x1="212" y1="60" x2="212" y2="168"/>
+                  </g>
+                  <rect x="74" y="188" width="120" height="22" rx="11" fill="#FFF7ED"/>
+                  <text x="134" y="202" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#EA580C">480 Tunable Elements</text>
+                  <text x="134" y="227" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#52525B">Multi-Channel Electronic Bias Control</text>
+                </g>
+
+                <g transform="translate(306, 20)">
+                  <rect x="0" y="0" width="274" height="245" rx="22" fill="#18181B"/>
+                  <text x="137" y="24" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">Anechoic Chamber Testbed</text>
+                  <text x="137" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#FBBF24">Measured Patterns Match EM Models</text>
+                  <g fill="#27272A">
+                    <polygon points="16,52 28,68 40,52"/><polygon points="40,52 52,68 64,52"/><polygon points="64,52 76,68 88,52"/>
+                    <polygon points="186,52 198,68 210,52"/><polygon points="210,52 222,68 234,52"/><polygon points="234,52 246,68 258,52"/>
+                  </g>
+                  <rect x="44" y="158" width="56" height="8" rx="4" fill="#EA580C"/>
+                  <rect x="66" y="166" width="12" height="32" fill="#71717A"/>
+                  <rect x="62" y="90" width="18" height="68" rx="5" fill="#F59E0B" stroke="#FFFFFF" stroke-width="1"/>
+                  <path d="M84 124 Q134 106 184 116" fill="none" stroke="#F97316" stroke-width="2.2" class="wave-flow"/>
+                  <path d="M84 128 Q134 128 184 128" fill="none" stroke="#FBBF24" stroke-width="2" class="wave-flow"/>
+                  <polygon points="186,114 220,100 220,148 186,134" fill="#D4D4D8"/>
+                  <rect x="220" y="112" width="16" height="24" rx="4" fill="#52525B"/>
+                  <line x1="228" y1="136" x2="228" y2="198" stroke="#A1A1AA" stroke-width="4"/>
+                  <text x="137" y="222" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#D4D4D8">Verified Beam Steering &amp; Gain</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Tab 2: Physics-Consistent Simulation Curves (assets/sim-curves.png + Crisp SVG Fallback) -->
+          <div id="val-panel-sim" class="hidden rounded-[28px] overflow-hidden bg-white p-4 shadow-sm">
+            <img
+              src="assets/sim-curves.png"
+              alt="Physics-consistent simulation curves showing SurfWave spectral and energy efficiency gains"
+              class="w-full h-auto rounded-2xl object-contain max-h-[285px] mx-auto"
+              onerror="this.style.display='none'; document.getElementById('val-sim-svg').classList.remove('hidden');"
+            />
+            <div id="val-sim-svg" class="hidden">
+              <svg viewBox="0 0 560 250" class="w-full h-auto" role="img" aria-label="Radiation pattern and spectral efficiency simulation curves comparing SurfWave Design vs Conventional Baseline">
+                <g stroke="#F4F4F5" stroke-width="1.2">
+                  <line x1="56" y1="200" x2="520" y2="200"/>
+                  <line x1="56" y1="158" x2="520" y2="158"/>
+                  <line x1="56" y1="116" x2="520" y2="116"/>
+                  <line x1="56" y1="74" x2="520" y2="74"/>
+                  <line x1="56" y1="32" x2="520" y2="32"/>
+                </g>
+                <g font-family="Inter, sans-serif" font-size="10" fill="#71717A" text-anchor="end">
+                  <text x="48" y="203">0</text>
+                  <text x="48" y="161">10</text>
+                  <text x="48" y="119">20</text>
+                  <text x="48" y="77">30</text>
+                  <text x="48" y="35">40</text>
+                </g>
+                <g font-family="Inter, sans-serif" font-size="10" fill="#71717A" text-anchor="middle">
+                  <text x="72" y="218">-10</text>
+                  <text x="146" y="218">0</text>
+                  <text x="220" y="218">10</text>
+                  <text x="294" y="218">20</text>
+                  <text x="368" y="218">30</text>
+                  <text x="442" y="218">40</text>
+                  <text x="516" y="218">50</text>
+                  <text x="294" y="238" font-weight="700" fill="#18181B">Transmitted Power [dBm]</text>
+                </g>
+
+                <polyline fill="none" stroke="#27272A" stroke-width="2.5" stroke-dasharray="6 5" points="72,199 146,197 220,191 294,176 368,150 442,122 516,94"/>
+                <polyline fill="none" stroke="#EA580C" stroke-width="3.5" stroke-linecap="round" points="72,193 146,181 220,159 294,132 368,104 442,76 516,48"/>
+                <g fill="#EA580C">
+                  <circle cx="72" cy="193" r="4"/><circle cx="146" cy="181" r="4"/><circle cx="220" cy="159" r="4"/>
+                  <circle cx="294" cy="132" r="4"/><circle cx="368" cy="104" r="4"/><circle cx="442" cy="76" r="4"/><circle cx="516" cy="48" r="4"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 text-xs font-semibold text-surf-slate">
+            <span class="px-3.5 py-1.5 rounded-full bg-white shadow-sm">TRL 4 Anechoic Chamber Validated</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white shadow-sm">Physics-Consistent System Models</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-white shadow-sm">60+ Industry &amp; Agricultural Stakeholder Discovery Interviews</span>
+          </div>
+        </div>
+
+        <!-- Right (5 cols): Privacy-Enhanced YouTube Video Embed Slot -->
+        <div class="lg:col-span-5 stadium-panel bg-surf-charcoal text-white p-6 sm:p-8 shadow-xl shadow-zinc-900/15 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3.5 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold">
+                Video Demonstration
+              </span>
+              <span class="text-[11px] font-semibold text-zinc-400">youtube-nocookie.com</span>
+            </div>
+
+            <h3 class="mt-3 font-display font-bold text-xl sm:text-2xl text-white">
+              Lab Prototype &amp; Beam-Steering Demo
+            </h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-zinc-300">
+              Paste any YouTube demonstration URL below to play directly inside the page using privacy-enhanced streaming.
+            </p>
+
+            <!-- Privacy-Enhanced YouTube Embed Frame -->
+            <div id="yt-player-mount" class="mt-5 relative aspect-video rounded-[24px] overflow-hidden bg-zinc-950 border border-zinc-800 flex flex-col items-center justify-center p-5 text-center">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-r from-surf-flame to-surf-amber flex items-center justify-center shadow-lg shadow-orange-500/30 mb-3">
+                <svg class="w-5 h-5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-white">Ready for Your YouTube Demo Link</div>
+              <p class="text-[11px] text-zinc-400 mt-1 max-w-xs">
+                Supports <code class="text-amber-300">youtube.com/watch?v=...</code> or <code class="text-amber-300">youtu.be/...</code>
+              </p>
+              <div class="mt-3.5 w-full flex gap-2">
+                <input
+                  id="yt-url-box"
+                  type="text"
+                  placeholder="https://youtu.be/..."
+                  class="flex-1 px-3.5 py-2 rounded-full text-xs bg-white text-zinc-900 focus:outline-none focus:ring-2 focus:ring-surf-flame"
+                />
+                <button
+                  type="button"
+                  onclick="embedYoutubeDemo()"
+                  class="px-4 py-2 rounded-full bg-surf-flame hover:bg-orange-600 text-white text-xs font-bold transition"
+                >
+                  Load Video
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs text-zinc-400">
+            <span>Zero-Tracking No-Cookie Player</span>
+            <span class="text-amber-300 font-semibold">TRL 4 &rarr; Field MVP</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- All 6 Peer-Reviewed IEEE Publications (2025–2026) -->
+      <div class="mt-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-zinc-200">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-surf-flame">Peer-Reviewed IEEE Publications</span>
+            <h3 class="mt-1 font-display font-extrabold text-2xl sm:text-3xl text-surf-charcoal">
+              Foundational Journal &amp; Conference Research
+            </h3>
+          </div>
+          <a
+            href="https://scholar.google.com/citations?user=tcA0DmgAAAAJ&hl=en"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-surf-charcoal hover:bg-surf-zincDark text-white text-xs sm:text-sm font-semibold shadow-sm transition self-start md:self-auto"
+          >
+            <span>View Google Scholar Profile</span>
+            <span>&#8599;</span>
+          </a>
+        </div>
+
+        <div class="divide-y divide-zinc-200/80">
+
+          <!-- Paper 1 -->
+          <article class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+            <div class="space-y-1.5 max-w-4xl">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+                <span class="px-3 py-0.5 rounded-full bg-orange-50 text-surf-flame">2026</span>
+                <span class="px-3 py-0.5 rounded-full bg-surf-stone text-surf-slate">IEEE JSTAP &bull; IEEE Journal of Selected Topics in Electromagnetics, Antennas and Propagation</span>
+              </div>
+              <h4 class="font-display font-bold text-base sm:text-lg text-surf-charcoal group-hover:text-surf-flame transition">
+                Modeling and Performance Analysis of Surface-Wave-Enabled Transmissive Metasurfaces in Wireless Communications
+              </h4>
+              <p class="text-xs sm:text-sm text-surf-slate">
+                M. Rezvani, V. G. Ataloglou, R. Adve, G. V. Eleftheriades, A. El-Keyi, and A. Bin Sediq (2026)
+              </p>
+            </div>
+            <a href="https://scholar.google.com/citations?user=tcA0DmgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-surf-stone group-hover:bg-orange-50 text-xs font-semibold text-surf-charcoal group-hover:text-surf-flame transition shrink-0 self-start sm:self-center">
+              Scholar &rarr;
+            </a>
+          </article>
+
+          <!-- Paper 2 -->
+          <article class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+            <div class="space-y-1.5 max-w-4xl">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+                <span class="px-3 py-0.5 rounded-full bg-orange-50 text-surf-flame">2026</span>
+                <span class="px-3 py-0.5 rounded-full bg-surf-stone text-surf-slate">IEEE JSTAP &bull; IEEE Journal of Selected Topics in Electromagnetics, Antennas and Propagation</span>
+              </div>
+              <h4 class="font-display font-bold text-base sm:text-lg text-surf-charcoal group-hover:text-surf-flame transition">
+                Rigorous Modeling of Metasurface Antennas for Applications in Wireless Communications
+              </h4>
+              <p class="text-xs sm:text-sm text-surf-slate">
+                M. Rezvani, V. G. Ataloglou, R. Adve, G. V. Eleftheriades, A. El-Keyi, and A. Bin Sediq (2026)
+              </p>
+            </div>
+            <a href="https://scholar.google.com/citations?user=tcA0DmgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-surf-stone group-hover:bg-orange-50 text-xs font-semibold text-surf-charcoal group-hover:text-surf-flame transition shrink-0 self-start sm:self-center">
+              Scholar &rarr;
+            </a>
+          </article>
+
+          <!-- Paper 3 -->
+          <article class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+            <div class="space-y-1.5 max-w-4xl">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+                <span class="px-3 py-0.5 rounded-full bg-amber-50 text-amber-800">2026</span>
+                <span class="px-3 py-0.5 rounded-full bg-surf-stone text-surf-slate">IEEE ICC Workshops &bull; 2026 IEEE International Conference on Communications Workshops</span>
+              </div>
+              <h4 class="font-display font-bold text-base sm:text-lg text-surf-charcoal group-hover:text-surf-flame transition">
+                Electromagnetically Consistent Modeling of Near-Field Channels With Metasurface Antennas
+              </h4>
+              <p class="text-xs sm:text-sm text-surf-slate">
+                M. Rezvani, R. Adve, A. B. Sediq, and A. El-Keyi (2026)
+              </p>
+            </div>
+            <a href="https://scholar.google.com/citations?user=tcA0DmgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-surf-stone group-hover:bg-orange-50 text-xs font-semibold text-surf-charcoal group-hover:text-surf-flame transition shrink-0 self-start sm:self-center">
+              Scholar &rarr;
+            </a>
+          </article>
+
+          <!-- Paper 4 -->
+          <article class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+            <div class="space-y-1.5 max-w-4xl">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+                <span class="px-3 py-0.5 rounded-full bg-amber-50 text-amber-800">2026</span>
+                <span class="px-3 py-0.5 rounded-full bg-surf-stone text-surf-slate">IEEE ICC &bull; 2026 IEEE International Conference on Communications, pp. 1–6</span>
+              </div>
+              <h4 class="font-display font-bold text-base sm:text-lg text-surf-charcoal group-hover:text-surf-flame transition">
+                The role of excitation schemes in the functionality of metasurface-based antennas
+              </h4>
+              <p class="text-xs sm:text-sm text-surf-slate">
+                M. Rezvani, V. G. Ataloglou, R. Adve, G. V. Eleftheriades, A. B. Sediq, and A. El-Keyi (2026)
+              </p>
+            </div>
+            <a href="https://scholar.google.com/citations?user=tcA0DmgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-surf-stone group-hover:bg-orange-50 text-xs font-semibold text-surf-charcoal group-hover:text-surf-flame transition shrink-0 self-start sm:self-center">
+              Scholar &rarr;
+            </a>
+          </article>
+
+          <!-- Paper 5 -->
+          <article class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+            <div class="space-y-1.5 max-w-4xl">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+                <span class="px-3 py-0.5 rounded-full bg-emerald-50 text-surf-emerald">Aug. 2025</span>
+                <span class="px-3 py-0.5 rounded-full bg-surf-stone text-surf-slate">IEEE TAP &bull; IEEE Transactions on Antennas and Propagation, vol. 73, no. 8, pp. 5346–5359</span>
+              </div>
+              <h4 class="font-display font-bold text-base sm:text-lg text-surf-charcoal group-hover:text-surf-flame transition">
+                A Reconfigurable Intelligent Surface With Surface-Wave Assisted Beamforming Capabilities
+              </h4>
+              <p class="text-xs sm:text-sm text-surf-slate">
+                V. G. Ataloglou and G. V. Eleftheriades (Aug. 2025)
+              </p>
+            </div>
+            <a href="https://scholar.google.com/citations?user=tcA0DmgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-surf-stone group-hover:bg-orange-50 text-xs font-semibold text-surf-charcoal group-hover:text-surf-flame transition shrink-0 self-start sm:self-center">
+              Scholar &rarr;
+            </a>
+          </article>
+
+          <!-- Paper 6 -->
+          <article class="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+            <div class="space-y-1.5 max-w-4xl">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+                <span class="px-3 py-0.5 rounded-full bg-zinc-100 text-surf-charcoal">Peer-Reviewed</span>
+                <span class="px-3 py-0.5 rounded-full bg-surf-stone text-surf-slate">IEEE Access, vol. 10, pp. 28670–28684</span>
+              </div>
+              <h4 class="font-display font-bold text-base sm:text-lg text-surf-charcoal group-hover:text-surf-flame transition">
+                Extreme beam-forming with impedance metasurfaces featuring embedded sources and auxiliary surface wave optimization
+              </h4>
+              <p class="text-xs sm:text-sm text-surf-slate">
+                G. Xu, V. G. Ataloglou, S. V. Hum, and G. V. Eleftheriades
+              </p>
+            </div>
+            <a href="https://scholar.google.com/citations?user=tcA0DmgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-surf-stone group-hover:bg-orange-50 text-xs font-semibold text-surf-charcoal group-hover:text-surf-flame transition shrink-0 self-start sm:self-center">
+              Scholar &rarr;
+            </a>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. WELCOMING CONTACT BAND & FOOTER (METALLIC CHARCOAL STADIUM)
+  ========================================================== -->
+  <section id="contact" class="py-12 sm:py-16 lg:py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="stadium-panel bg-surf-charcoal text-white p-7 sm:p-12 lg:p-14 shadow-2xl shadow-zinc-900/20 relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-surf-flame/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-surf-amber/15 blur-3xl"></div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left Column -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider">
+              Let’s Connect
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight leading-tight">
+              Start a Conversation with SurfWave Systems
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              Whether you are scoping a rural farm or industrial pilot deployment, exploring rural ISP and robotics integration, evaluating our RF computational layer, or inquiring about investment, we would love to connect.
+            </p>
+
+            <div class="space-y-3 pt-2">
+              <div class="rounded-full bg-white/10 border border-white/10 px-5 py-3.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-full bg-surf-flame/25 text-amber-300 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  </span>
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 block">Direct Email</span>
+                    <a href="mailto:info@surfwavesystems.com" class="text-sm font-bold text-white hover:text-amber-300 transition">
+                      info@surfwavesystems.com
+                    </a>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="copyEmailAddress('info@surfwavesystems.com')"
+                  class="px-3.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-zinc-200 transition"
+                >
+                  Copy
+                </button>
+              </div>
+              <div id="copy-toast" class="hidden text-xs font-semibold text-emerald-400 pl-4">
+                Copied info@surfwavesystems.com to clipboard!
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Inquiry Form -->
+          <div class="lg:col-span-7">
+            <form id="surfwave-contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cf-name" class="block text-xs font-semibold text-zinc-300 mb-1.5 pl-3">Your Name *</label>
+                  <input
+                    id="cf-name"
+                    type="text"
+                    required
+                    placeholder="Jordan Taylor"
+                    class="w-full px-5 py-3 rounded-full bg-white/10 border border-white/15 text-sm text-white placeholder-zinc-400 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-surf-flame"
+                  />
+                </div>
+                <div>
+                  <label for="cf-org" class="block text-xs font-semibold text-zinc-300 mb-1.5 pl-3">Organization *</label>
+                  <input
+                    id="cf-org"
+                    type="text"
+                    required
+                    placeholder="Company, Farm, or Firm"
+                    class="w-full px-5 py-3 rounded-full bg-white/10 border border-white/15 text-sm text-white placeholder-zinc-400 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-surf-flame"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="cf-role" class="block text-xs font-semibold text-zinc-300 mb-1.5 pl-3">Inquiry Type *</label>
+                  <select
+                    id="cf-role"
+                    class="w-full px-5 py-3 rounded-full bg-zinc-800 border border-white/15 text-sm text-white focus:outline-none focus:ring-2 focus:ring-surf-flame"
+                  >
+                    <option value="Pilot Deployment">Pilot Deployment</option>
+                    <option value="Rural ISP / Integrator Collaboration">Rural ISP / Integrator Collaboration</option>
+                    <option value="Technology Evaluation">Technology Evaluation</option>
+                    <option value="Investment Inquiry">Investment Inquiry</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="cf-email" class="block text-xs font-semibold text-zinc-300 mb-1.5 pl-3">Work Email *</label>
+                  <input
+                    id="cf-email"
+                    type="email"
+                    required
+                    placeholder="jordan@organization.com"
+                    class="w-full px-5 py-3 rounded-full bg-white/10 border border-white/15 text-sm text-white placeholder-zinc-400 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-surf-flame"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="cf-message" class="block text-xs font-semibold text-zinc-300 mb-1.5 pl-3">Project, Site, or Inquiry Details *</label>
+                <textarea
+                  id="cf-message"
+                  rows="3"
+                  required
+                  placeholder="Tell us about your property layout, rural/industrial connectivity goals, or evaluation timeline..."
+                  class="w-full px-5 py-3.5 rounded-[28px] bg-white/10 border border-white/15 text-sm text-white placeholder-zinc-400 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-surf-flame"
+                ></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center px-8 py-3.5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-surf-flame to-surf-amber hover:from-orange-600 hover:to-amber-500 shadow-lg shadow-orange-500/25 transition"
+                >
+                  Send Inquiry &rarr;
+                </button>
+                <span class="text-xs text-zinc-400">
+                  Routes directly to <strong class="text-zinc-200">info@surfwavesystems.com</strong>
+                </span>
+              </div>
+
+              <!-- Interactive Confirmation Banner -->
+              <div id="cf-success-banner" class="hidden rounded-[24px] bg-emerald-950/80 border border-emerald-500/40 p-4 text-xs sm:text-sm text-emerald-200">
+                <strong class="block font-bold text-emerald-300">Inquiry Ready &amp; Mail Client Opened</strong>
+                <span id="cf-success-text" class="mt-1 block"></span>
+                <a id="cf-mailto-link" href="mailto:info@surfwavesystems.com" class="inline-block mt-2 underline font-semibold text-amber-300">
+                  Click here if your email app did not open automatically
+                </a>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Clean Daylight Footer -->
+      <footer class="mt-12 pt-8 border-t border-zinc-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-surf-slate">
+        <div class="flex items-center gap-3">
+          <img
+            src="assets/logo.png"
+            alt="SurfWave Systems"
+            class="h-7 w-auto object-contain"
+            onerror="this.style.display='none'; document.getElementById('footer-wordmark').classList.remove('hidden');"
+          />
+          <span id="footer-wordmark" class="hidden font-display font-extrabold text-sm text-surf-charcoal">
+            Surf<span class="text-surf-flame">Wave</span> Systems
+          </span>
+          <span>&copy; 2026 SurfWave Systems. All rights reserved.</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 font-semibold">
+          <a href="#why-now" class="hover:text-surf-flame transition">Why Now</a>
+          <a href="#how-it-works" class="hover:text-surf-flame transition">How It Works</a>
+          <a href="#applications" class="hover:text-surf-flame transition">Applications</a>
+          <a href="#validation" class="hover:text-surf-flame transition">Research</a>
+          <a href="https://scholar.google.com/citations?user=tcA0DmgAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="hover:text-surf-flame transition">Google Scholar &#8599;</a>
+        </div>
+      </footer>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       INTERACTIVE JAVASCRIPT (MAP CANVAS ENGINE, TABS & FORMS)
+  ========================================================== -->
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenuPanel = document.getElementById('mobile-menu-panel');
+    if (mobileMenuBtn && mobileMenuPanel) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenuPanel.classList.toggle('hidden');
+      });
+      mobileMenuPanel.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenuPanel.classList.add('hidden'));
+      });
+    }
+
+    // Hero Pill Toggle ("RF Wave Shaping Diagram" vs "Hardware Concept")
+    function setHeroTab(tab) {
+      const archPanel = document.getElementById('hero-panel-arch');
+      const apPanel = document.getElementById('hero-panel-ap');
+      const archPill = document.getElementById('hero-pill-arch');
+      const apPill = document.getElementById('hero-pill-ap');
+      const label = document.getElementById('hero-tab-label');
+
+      if (tab === 'arch') {
+        archPanel.classList.remove('hidden');
+        apPanel.classList.add('hidden');
+        archPill.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surf-flame text-white shadow-sm transition';
+        apPill.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-surf-slate hover:text-surf-charcoal transition';
+        label.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-surf-emerald"></span> RF Wave Shaping Diagram';
+      } else {
+        archPanel.classList.add('hidden');
+        apPanel.classList.remove('hidden');
+        apPill.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surf-charcoal text-white shadow-sm transition';
+        archPill.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold text-surf-slate hover:text-surf-charcoal transition';
+        label.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-surf-amber"></span> Hardware Concept';
+      }
+    }
+
+    // =========================================================
+    // GLOBAL MAP PARTICLE & RF WAVEFRONT ENGINE (HTML5 CANVAS)
+    // =========================================================
+    let mapProgress = 0; // 0 = 2026 Ookla® 5G SA Footprint, 1 = 100% SurfWave Connected World Vision
+    let mapAnimating = false;
+    let mapAnimDirection = 1;
+
+    // Normalized [0..1] coordinates aligned precisely with the inline SVG continental polygons (viewBox 1000x500)
+    const URBAN_METROS_2026 = [
+      // Coastal North America
+      { x: 0.278, y: 0.305, r: 4.2 }, { x: 0.268, y: 0.318, r: 3.6 }, { x: 0.285, y: 0.292, r: 3.4 },
+      { x: 0.258, y: 0.290, r: 3.2 }, { x: 0.162, y: 0.315, r: 3.8 }, { x: 0.168, y: 0.335, r: 3.4 },
+      { x: 0.215, y: 0.372, r: 3.0 }, { x: 0.242, y: 0.330, r: 3.0 },
+      // Western Europe
+      { x: 0.455, y: 0.242, r: 3.8 }, { x: 0.474, y: 0.262, r: 3.8 }, { x: 0.494, y: 0.256, r: 4.0 },
+      { x: 0.506, y: 0.282, r: 3.2 }, { x: 0.466, y: 0.312, r: 3.0 }, { x: 0.514, y: 0.305, r: 3.0 },
+      // Middle East & India Metros
+      { x: 0.602, y: 0.412, r: 3.2 }, { x: 0.674, y: 0.422, r: 3.8 }, { x: 0.664, y: 0.462, r: 3.6 },
+      { x: 0.684, y: 0.488, r: 3.2 },
+      // East Asia & Japan Metros
+      { x: 0.822, y: 0.288, r: 4.4 }, { x: 0.842, y: 0.330, r: 4.5 }, { x: 0.826, y: 0.376, r: 4.0 },
+      { x: 0.858, y: 0.302, r: 4.0 }, { x: 0.892, y: 0.314, r: 4.2 }, { x: 0.788, y: 0.482, r: 3.2 },
+      // South America & Australia Major Metros
+      { x: 0.338, y: 0.735, r: 3.4 }, { x: 0.902, y: 0.778, r: 3.2 }
+    ];
+
+    // Populated Rural, Agricultural & Industrial Regions Across All 6 Continents
+    const POPULATED_CORRIDORS_VISION = [
+      // North America: Canadian Prairies, BC Valleys, Ontario/Quebec, US Midwest Breadbasket, Plains, California, Mexico
+      { x: 0.142, y: 0.232, c: '#34D399' }, { x: 0.168, y: 0.228, c: '#FBBF24' }, { x: 0.192, y: 0.234, c: '#34D399' },
+      { x: 0.214, y: 0.238, c: '#FBBF24' }, { x: 0.236, y: 0.256, c: '#F97316' }, { x: 0.256, y: 0.272, c: '#FBBF24' },
+      { x: 0.164, y: 0.284, c: '#34D399' }, { x: 0.186, y: 0.288, c: '#FBBF24' }, { x: 0.208, y: 0.294, c: '#34D399' },
+      { x: 0.228, y: 0.298, c: '#FBBF24' }, { x: 0.248, y: 0.304, c: '#F97316' }, { x: 0.194, y: 0.342, c: '#FBBF24' },
+      { x: 0.218, y: 0.352, c: '#34D399' }, { x: 0.238, y: 0.348, c: '#FBBF24' }, { x: 0.204, y: 0.422, c: '#FBBF24' },
+      { x: 0.222, y: 0.448, c: '#F97316' }, { x: 0.238, y: 0.495, c: '#34D399' },
+
+      // South America: Andes, Brazil Cerrado & Agricultural Belt, Argentina Pampas, Chile
+      { x: 0.274, y: 0.585, c: '#FBBF24' }, { x: 0.298, y: 0.610, c: '#34D399' }, { x: 0.332, y: 0.642, c: '#FBBF24' },
+      { x: 0.346, y: 0.692, c: '#F97316' }, { x: 0.322, y: 0.724, c: '#34D399' }, { x: 0.304, y: 0.774, c: '#FBBF24' },
+      { x: 0.284, y: 0.808, c: '#34D399' }, { x: 0.292, y: 0.858, c: '#FBBF24' },
+
+      // Europe: UK/Ireland, France, Iberia, Central/Eastern European Breadbasket, Nordics, Balkans
+      { x: 0.452, y: 0.236, c: '#FBBF24' }, { x: 0.472, y: 0.268, c: '#34D399' }, { x: 0.464, y: 0.308, c: '#FBBF24' },
+      { x: 0.492, y: 0.252, c: '#F97316' }, { x: 0.514, y: 0.248, c: '#34D399' }, { x: 0.536, y: 0.256, c: '#FBBF24' },
+      { x: 0.556, y: 0.272, c: '#34D399' }, { x: 0.506, y: 0.298, c: '#FBBF24' }, { x: 0.532, y: 0.308, c: '#F97316' },
+      { x: 0.508, y: 0.192, c: '#34D399' },
+
+      // Africa: Nile Valley, Maghreb, West Africa, East African Highlands, Southern Africa
+      { x: 0.482, y: 0.392, c: '#FBBF24' }, { x: 0.538, y: 0.402, c: '#34D399' }, { x: 0.462, y: 0.492, c: '#FBBF24' },
+      { x: 0.488, y: 0.502, c: '#F97316' }, { x: 0.514, y: 0.498, c: '#34D399' }, { x: 0.558, y: 0.518, c: '#FBBF24' },
+      { x: 0.556, y: 0.574, c: '#34D399' }, { x: 0.542, y: 0.646, c: '#FBBF24' }, { x: 0.530, y: 0.722, c: '#F97316' },
+      { x: 0.546, y: 0.742, c: '#34D399' },
+
+      // Asia: Anatolia, Central Asia, All-India Rural & Ag Corridors, China Plains, SE Asia, Korea & Japan
+      { x: 0.590, y: 0.338, c: '#FBBF24' }, { x: 0.620, y: 0.364, c: '#34D399' }, { x: 0.652, y: 0.314, c: '#FBBF24' },
+      { x: 0.692, y: 0.288, c: '#34D399' }, { x: 0.742, y: 0.272, c: '#FBBF24' }, { x: 0.664, y: 0.402, c: '#34D399' },
+      { x: 0.682, y: 0.422, c: '#F97316' }, { x: 0.668, y: 0.462, c: '#FBBF24' }, { x: 0.684, y: 0.498, c: '#34D399' },
+      { x: 0.700, y: 0.442, c: '#FBBF24' }, { x: 0.786, y: 0.298, c: '#34D399' }, { x: 0.814, y: 0.288, c: '#FBBF24' },
+      { x: 0.802, y: 0.334, c: '#F97316' }, { x: 0.830, y: 0.330, c: '#FBBF24' }, { x: 0.810, y: 0.376, c: '#34D399' },
+      { x: 0.832, y: 0.382, c: '#F97316' }, { x: 0.776, y: 0.396, c: '#FBBF24' }, { x: 0.748, y: 0.462, c: '#34D399' },
+      { x: 0.764, y: 0.498, c: '#FBBF24' }, { x: 0.786, y: 0.568, c: '#34D399' }, { x: 0.814, y: 0.584, c: '#FBBF24' },
+      { x: 0.858, y: 0.302, c: '#FBBF24' }, { x: 0.892, y: 0.314, c: '#F97316' },
+
+      // Australia & New Zealand: Wheatbelt, Murray-Darling Basin, East Coast, NZ
+      { x: 0.818, y: 0.752, c: '#34D399' }, { x: 0.864, y: 0.754, c: '#FBBF24' }, { x: 0.888, y: 0.782, c: '#F97316' },
+      { x: 0.904, y: 0.722, c: '#34D399' }, { x: 0.946, y: 0.836, c: '#FBBF24' }
+    ];
+
+    // Expanding RF Wavefront Ripple Hubs for SurfWave Vision
+    const WAVEFRONT_HUBS = [
+      { x: 0.195, y: 0.275, color: '251, 191, 36' },  // North America Prairies & Midwest
+      { x: 0.315, y: 0.695, color: '52, 211, 153' },  // South America Ag Belt
+      { x: 0.515, y: 0.265, color: '249, 115, 22' },  // Europe Rural & Industrial
+      { x: 0.535, y: 0.545, color: '52, 211, 153' },  // Sub-Saharan & East Africa
+      { x: 0.682, y: 0.442, color: '251, 191, 36' },  // India All-Region
+      { x: 0.815, y: 0.335, color: '249, 115, 22' },  // East Asia Corridors
+      { x: 0.875, y: 0.765, color: '52, 211, 153' }   // Australia Agricultural Belt
+    ];
+
+    function setGlobalMapState(val) {
+      const clamped = Math.max(0, Math.min(100, Number(val)));
+      mapProgress = clamped / 100;
+
+      const slider = document.getElementById('map-transform-slider');
+      if (slider && Number(slider.value) !== clamped) {
+        slider.value = clamped;
+      }
+
+      const btn2026 = document.getElementById('map-btn-2026');
+      const btnVision = document.getElementById('map-btn-vision');
+      const badge = document.getElementById('map-badge-pill');
+      const title = document.getElementById('map-panel-title');
+      const caption = document.getElementById('map-panel-caption');
+      const cornerTitle = document.getElementById('canvas-corner-title');
+      const cornerSource = document.getElementById('canvas-corner-source');
+      const footerPills = document.getElementById('map-footer-pills');
+      const sourceLabel = document.getElementById('map-source-label');
+
+      if (mapProgress >= 0.5) {
+        btnVision.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-surf-flame to-surf-amber text-white shadow-sm transition';
+        btn2026.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-300 hover:text-white transition';
+
+        badge.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-bold transition-colors duration-300';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> SurfWave Connected World Vision &bull; Universal Reach';
+
+        title.textContent = 'SurfWave Connected World Vision — Everywhere With Population Connected';
+        caption.textContent = 'Populated rural communities, agricultural regions, and industrial corridors across every continent light up with high-efficiency, sub-6 GHz wave-shaped coverage.';
+
+        cornerTitle.textContent = 'SurfWave Connected World Vision';
+        cornerSource.textContent = 'Universal Populated Reach';
+        cornerSource.className = 'px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-sm border border-amber-400/40 text-amber-300';
+
+        footerPills.innerHTML = `
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 text-amber-200 font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+            Connected Rural &amp; Agricultural Corridors
+          </span>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 text-emerald-200 font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            Industrial &amp; Community Hubs
+          </span>
+        `;
+        sourceLabel.textContent = '8–10× Energy Efficiency • ~75% Fewer Active RF Chains';
+      } else {
+        btn2026.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-fuchsia-600 text-white shadow-sm transition';
+        btnVision.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold text-slate-300 hover:text-white transition';
+
+        badge.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/40 text-fuchsia-300 text-xs font-bold transition-colors duration-300';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-fuchsia-400"></span> 2026 Status Quo &bull; Ookla&reg; 5G SA';
+
+        title.textContent = 'The Global 5G SA Footprint in 2026 | Ookla®';
+        caption.textContent = 'High-capacity 5G Standalone remains concentrated in dense metropolitan hubs—leaving rural communities, agricultural regions, and sprawling industrial properties underserved.';
+
+        cornerTitle.textContent = 'The Global 5G SA Footprint in 2026';
+        cornerSource.textContent = 'Ookla® 2026';
+        cornerSource.className = 'px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-sm border border-fuchsia-500/40 text-fuchsia-300';
+
+        footerPills.innerHTML = `
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-fuchsia-500/15 text-fuchsia-200 font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400"></span>
+            Urban 5G SA Footprint
+          </span>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-800 text-slate-300 font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+            Underserved Rural &amp; Industrial Regions
+          </span>
+        `;
+        sourceLabel.textContent = 'Sub-6 GHz Reach Without Heavy Infrastructure • Source: Ookla® (2026)';
+      }
+    }
+
+    function toggleMapAnimation() {
+      const btnIcon = document.getElementById('map-animate-icon');
+      const btnLabel = document.getElementById('map-animate-label');
+      mapAnimating = !mapAnimating;
+
+      if (mapAnimating) {
+        mapAnimDirection = mapProgress >= 0.98 ? -1 : 1;
+        btnIcon.innerHTML = '&#10074;&#10074;';
+        btnLabel.textContent = 'Pause Transformation';
+      } else {
+        btnIcon.innerHTML = '&#9654;';
+        btnLabel.textContent = 'Animate Transformation';
+      }
+    }
+
+    function initGlobalMapCanvas() {
+      const container = document.getElementById('global-map-container');
+      const canvas = document.getElementById('global-footprint-canvas');
+      if (!container || !canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        const rect = container.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(200, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      let lastTime = performance.now();
+
+      function renderFrame(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+
+        // Smooth automated transformation if active
+        if (mapAnimating) {
+          const nextVal = Math.round((mapProgress * 100) + mapAnimDirection * dt * 38);
+          if (nextVal >= 100) {
+            setGlobalMapState(100);
+            mapAnimating = false;
+            document.getElementById('map-animate-icon').innerHTML = '&#9654;';
+            document.getElementById('map-animate-label').textContent = 'Animate Transformation';
+          } else if (nextVal <= 0) {
+            setGlobalMapState(0);
+            mapAnimating = false;
+            document.getElementById('map-animate-icon').innerHTML = '&#9654;';
+            document.getElementById('map-animate-label').textContent = 'Animate Transformation';
+          } else {
+            setGlobalMapState(nextVal);
+          }
+        }
+
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        const t = now * 0.001;
+
+        // 1. Draw 2026 Ookla® 5G SA Metropolitan Hubs (Magenta/Violet #E879F9, #C084FC, #F0ABFC)
+        const metroAlpha = 1 - mapProgress * 0.55;
+        URBAN_METROS_2026.forEach((m, idx) => {
+          const cx = m.x * w;
+          const cy = m.y * h;
+          const pulse = 1 + 0.14 * Math.sin(t * 2.4 + idx);
+          const haloRadius = m.r * 5.2 * pulse;
+
+          const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, haloRadius);
+          grad.addColorStop(0, `rgba(240, 171, 252, ${0.88 * metroAlpha})`);
+          grad.addColorStop(0.4, `rgba(232, 121, 249, ${0.42 * metroAlpha})`);
+          grad.addColorStop(0.75, `rgba(192, 132, 252, ${0.15 * metroAlpha})`);
+          grad.addColorStop(1, 'rgba(11, 17, 32, 0)');
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, haloRadius, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `rgba(240, 171, 252, ${0.95 * metroAlpha})`;
+          ctx.beginPath();
+          ctx.arc(cx, cy, m.r * 0.75, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 2. Draw SurfWave Connected World Vision (Golden-Amber #FBBF24, Flame-Orange #F97316, Emerald #34D399)
+        if (mapProgress > 0.01) {
+          // Animated Expanding RF Wavefront Ripples
+          WAVEFRONT_HUBS.forEach((hub, hIdx) => {
+            const hx = hub.x * w;
+            const hy = hub.y * h;
+            for (let ring = 0; ring < 2; ring++) {
+              const phase = ((t * 0.42 + hIdx * 0.19 + ring * 0.5) % 1);
+              const radius = (14 + phase * 62) * (w / 700);
+              const alpha = (1 - phase) * 0.55 * mapProgress;
+
+              ctx.strokeStyle = `rgba(${hub.color}, ${alpha})`;
+              ctx.lineWidth = 1.6;
+              ctx.beginPath();
+              ctx.arc(hx, hy, radius, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+          });
+
+          // Populated Rural, Agricultural & Industrial Nodes Illuminating Progressively
+          POPULATED_CORRIDORS_VISION.forEach((node, nIdx) => {
+            const threshold = (nIdx % 10) * 0.075;
+            const localVis = Math.max(0, Math.min(1, (mapProgress - threshold) / 0.28));
+            if (localVis <= 0) return;
+
+            const nx = node.x * w;
+            const ny = node.y * h;
+            const shimmer = 0.85 + 0.15 * Math.sin(t * 3 + nIdx * 0.7);
+            const glowR = (13 + 4 * shimmer) * (w / 760) * localVis;
+
+            const grad = ctx.createRadialGradient(nx, ny, 0, nx, ny, glowR);
+            if (node.c === '#34D399') {
+              grad.addColorStop(0, `rgba(52, 211, 153, ${0.85 * localVis})`);
+              grad.addColorStop(0.5, `rgba(16, 185, 129, ${0.28 * localVis})`);
+            } else if (node.c === '#F97316') {
+              grad.addColorStop(0, `rgba(249, 115, 22, ${0.88 * localVis})`);
+              grad.addColorStop(0.5, `rgba(234, 88, 12, ${0.30 * localVis})`);
+            } else {
+              grad.addColorStop(0, `rgba(251, 191, 36, ${0.90 * localVis})`);
+              grad.addColorStop(0.5, `rgba(245, 158, 11, ${0.30 * localVis})`);
+            }
+            grad.addColorStop(1, 'rgba(11, 17, 32, 0)');
+
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(nx, ny, glowR, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = node.c;
+            ctx.globalAlpha = localVis;
+            ctx.beginPath();
+            ctx.arc(nx, ny, 2.3 * (w / 760), 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          });
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+
+      requestAnimationFrame(renderFrame);
+    }
+
+    // GSMA Cost Evolution Interactive Note
+    function updateGsmaNote(stage) {
+      const pill = document.getElementById('gsma-status-pill');
+      if (stage === '4g') {
+        pill.innerHTML = '<strong class="text-surf-charcoal">4G Reference (Index = 100):</strong> Baseline network cost where RAN infrastructure (46) and energy draw (23) remain sustainable.';
+      } else if (stage === 'base') {
+        pill.innerHTML = '<strong class="text-surf-flame">5G Baseline (Index = 171, +71%):</strong> Active multi-chain arrays push RAN cost up +65% (46 &rarr; 76) and energy draw up +139% (23 &rarr; 55).';
+      } else {
+        pill.innerHTML = '<strong class="text-amber-700">5G Optimized (Index = 139, +39%):</strong> Software and cloud optimizations still leave a +39% cost premium due to active RF hardware.';
+      }
+    }
+
+    // Section 4: Interactive 3-Pill Switcher
+    function setHowPill(idx) {
+      [1, 2, 3].forEach(n => {
+        const view = document.getElementById('how-view-' + n);
+        const pill = document.getElementById('how-pill-' + n);
+        if (n === idx) {
+          view.classList.remove('hidden');
+          pill.className = 'px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-surf-charcoal text-white shadow-md transition';
+        } else {
+          view.classList.add('hidden');
+          pill.className = 'px-6 py-3 rounded-full text-xs sm:text-sm font-bold bg-surf-stone text-surf-slate hover:text-surf-charcoal transition';
+        }
+      });
+    }
+
+    // Section 5: Interactive 4-Pill Market Switcher
+    function setAppPill(idx) {
+      const activeTheme = {
+        1: 'bg-surf-emerald text-white shadow-md shadow-emerald-900/15',
+        2: 'bg-surf-flame text-white shadow-md shadow-orange-900/15',
+        3: 'bg-surf-amber text-surf-charcoal shadow-md shadow-amber-900/15',
+        4: 'bg-surf-charcoal text-white shadow-md shadow-zinc-900/15'
+      };
+      [1, 2, 3, 4].forEach(n => {
+        const view = document.getElementById('app-view-' + n);
+        const pill = document.getElementById('app-pill-' + n);
+        if (n === idx) {
+          view.classList.remove('hidden');
+          pill.className = `px-5 py-3 rounded-full text-xs sm:text-sm font-bold transition flex items-center gap-2 ${activeTheme[n]}`;
+        } else {
+          view.classList.add('hidden');
+          pill.className = 'px-5 py-3 rounded-full text-xs sm:text-sm font-bold bg-white text-surf-slate hover:text-surf-charcoal shadow-sm transition flex items-center gap-2';
+        }
+      });
+    }
+
+    // Section 6: Lab Prototype vs Simulation Curves Toggle
+    function setValTab(tab) {
+      const protoPanel = document.getElementById('val-panel-proto');
+      const simPanel = document.getElementById('val-panel-sim');
+      const protoPill = document.getElementById('val-pill-proto');
+      const simPill = document.getElementById('val-pill-sim');
+
+      if (tab === 'proto') {
+        protoPanel.classList.remove('hidden');
+        simPanel.classList.add('hidden');
+        protoPill.className = 'px-3.5 py-1 rounded-full text-xs font-semibold bg-surf-flame text-white transition';
+        simPill.className = 'px-3.5 py-1 rounded-full text-xs font-semibold text-surf-slate hover:text-surf-charcoal transition';
+      } else {
+        protoPanel.classList.add('hidden');
+        simPanel.classList.remove('hidden');
+        simPill.className = 'px-3.5 py-1 rounded-full text-xs font-semibold bg-surf-charcoal text-white transition';
+        protoPill.className = 'px-3.5 py-1 rounded-full text-xs font-semibold text-surf-slate hover:text-surf-charcoal transition';
+      }
+    }
+
+    // Privacy-Enhanced YouTube Video Embed Loader
+    function extractYoutubeVideoId(url) {
+      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : null;
+    }
+
+    function embedYoutubeDemo() {
+      const input = document.getElementById('yt-url-box');
+      const id = extractYoutubeVideoId(input.value.trim());
+      if (!id) {
+        input.classList.add('ring-2', 'ring-red-400');
+        return;
+      }
+      const mount = document.getElementById('yt-player-mount');
+      mount.innerHTML = `
+        <iframe
+          class="w-full h-full absolute inset-0"
+          src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0"
+          title="SurfWave Systems Demonstration"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      `;
+    }
+
+    // Section 7: Contact Form Submission & Clipboard Copy
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('cf-name').value.trim();
+      const org = document.getElementById('cf-org').value.trim();
+      const role = document.getElementById('cf-role').value;
+      const email = document.getElementById('cf-email').value.trim();
+      const message = document.getElementById('cf-message').value.trim();
+
+      const subject = encodeURIComponent(`[SurfWave Systems — ${role}] Inquiry from ${name} (${org})`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nOrganization: ${org}\nInquiry Type: ${role}\nEmail: ${email}\n\nMessage:\n${message}`
+      );
+      const mailtoHref = `mailto:info@surfwavesystems.com?subject=${subject}&body=${body}`;
+
+      document.getElementById('cf-mailto-link').href = mailtoHref;
+      document.getElementById('cf-success-text').textContent =
+        `Thank you, ${name}. Your inquiry for "${role}" is ready to send to info@surfwavesystems.com.`;
+      document.getElementById('cf-success-banner').classList.remove('hidden');
+
+      window.location.href = mailtoHref;
+    }
+
+    function copyEmailAddress(addr) {
+      const temp = document.createElement('input');
+      temp.value = addr;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    // Initialize Canvas Global Map on Load
+    window.addEventListener('load', initGlobalMapCanvas);
+  </script>
+</body>
+</html>
