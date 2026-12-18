@@ -1700,7 +1700,7 @@
 
           <!-- Right Column: Interactive Inquiry Form -->
           <div class="lg:col-span-7">
-            <form id="surfwave-contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <form id="surfwave-contact-form" action="https://formspree.io/f/xbgyazwa" method="POST" onsubmit="handleContactSubmit(event)" class="space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="cf-name" class="block text-xs font-semibold text-zinc-300 mb-1.5 pl-3">Your Name *</label>
@@ -2251,27 +2251,39 @@
     }
 
     // Section 7: Contact Form Submission & Clipboard Copy
-    function handleContactSubmit(event) {
-      event.preventDefault();
-      const name = document.getElementById('cf-name').value.trim();
-      const org = document.getElementById('cf-org').value.trim();
-      const role = document.getElementById('cf-role').value;
-      const email = document.getElementById('cf-email').value.trim();
-      const message = document.getElementById('cf-message').value.trim();
+    async function handleContactSubmit(event) {
+  event.preventDefault();
+  const form = event.target;
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const originalText = submitBtn ? submitBtn.textContent : 'Send Message';
 
-      const subject = encodeURIComponent(`[SurfWave Systems — ${role}] Inquiry from ${name} (${org})`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nOrganization: ${org}\nInquiry Type: ${role}\nEmail: ${email}\n\nMessage:\n${message}`
-      );
-      const mailtoHref = `mailto:info@surfwavesystems.com?subject=${subject}&body=${body}`;
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+  }
 
-      document.getElementById('cf-mailto-link').href = mailtoHref;
-      document.getElementById('cf-success-text').textContent =
-        `Thank you, ${name}. Your inquiry for "${role}" is ready to send to info@surfwavesystems.com.`;
-      document.getElementById('cf-success-banner').classList.remove('hidden');
+  try {
+    const response = await fetch(form.action, {
+      method: form.method || 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
 
-      window.location.href = mailtoHref;
+    if (response.ok) {
+      form.reset();
+      alert('Thank you! Your message has been sent to SurfWave Systems.');
+    } else {
+      alert('There was a problem submitting your form. Please try again.');
     }
+  } catch (error) {
+    alert('Network error. Please check your connection and try again.');
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  }
+}
 
     function copyEmailAddress(addr) {
       const temp = document.createElement('input');
