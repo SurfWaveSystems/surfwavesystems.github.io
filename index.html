@@ -1706,6 +1706,7 @@
                   <label for="cf-name" class="block text-xs font-semibold text-zinc-300 mb-1.5 pl-3">Your Name *</label>
                   <input
                     id="cf-name"
+                    name="name"
                     type="text"
                     required
                     placeholder="Jordan Taylor"
@@ -1716,6 +1717,7 @@
                   <label for="cf-org" class="block text-xs font-semibold text-zinc-300 mb-1.5 pl-3">Organization *</label>
                   <input
                     id="cf-org"
+                    name="organization"
                     type="text"
                     required
                     placeholder="Company, Farm, or Firm"
@@ -1729,6 +1731,7 @@
                   <label for="cf-role" class="block text-xs font-semibold text-zinc-300 mb-1.5 pl-3">Inquiry Type *</label>
                   <select
                     id="cf-role"
+                    name="inquiry_type"
                     class="w-full px-5 py-3 rounded-full bg-zinc-800 border border-white/15 text-sm text-white focus:outline-none focus:ring-2 focus:ring-surf-flame"
                   >
                     <option value="Pilot Deployment">Pilot Deployment</option>
@@ -1741,6 +1744,7 @@
                   <label for="cf-email" class="block text-xs font-semibold text-zinc-300 mb-1.5 pl-3">Work Email *</label>
                   <input
                     id="cf-email"
+                    name="email"
                     type="email"
                     required
                     placeholder="jordan@organization.com"
@@ -1753,6 +1757,7 @@
                 <label for="cf-message" class="block text-xs font-semibold text-zinc-300 mb-1.5 pl-3">Project, Site, or Inquiry Details *</label>
                 <textarea
                   id="cf-message"
+                  name="message"
                   rows="3"
                   required
                   placeholder="Tell us about your property layout, rural/industrial connectivity goals, or evaluation timeline..."
@@ -1774,11 +1779,8 @@
 
               <!-- Interactive Confirmation Banner -->
               <div id="cf-success-banner" class="hidden rounded-[24px] bg-emerald-950/80 border border-emerald-500/40 p-4 text-xs sm:text-sm text-emerald-200">
-                <strong class="block font-bold text-emerald-300">Inquiry Ready &amp; Mail Client Opened</strong>
-                <span id="cf-success-text" class="mt-1 block"></span>
-                <a id="cf-mailto-link" href="mailto:info@surfwavesystems.com" class="inline-block mt-2 underline font-semibold text-amber-300">
-                  Click here if your email app did not open automatically
-                </a>
+                <strong class="block font-bold text-emerald-300">Inquiry Sent!</strong>
+                <span id="cf-success-text" class="mt-1 block">Thank you! Your message has been sent to SurfWave Systems.</span>
               </div>
             </form>
           </div>
